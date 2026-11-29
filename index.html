@@ -20,7 +20,7 @@
 <!-- Catálogo y fotos viven en Supabase: abrir la conexión mientras carga la página ahorra la espera de la primera foto -->
 <link rel="preconnect" href="https://zdbajipgoultgcrxizyn.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zdbajipgoultgcrxizyn.supabase.co">
-<link rel="stylesheet" href="css/tienda.css?v=f54faf37a0">
+<link rel="stylesheet" href="css/tienda.css?v=47dd33c455">
 <script>
 /* Modo pre-lanzamiento: redirige visitantes públicos a Instagram sin parpadeo,
  * pero permite el acceso inmediato con enlace de invitado (?invitado=...), enlace
@@ -117,8 +117,14 @@
 
 <script src="js/nube-config.js?v=1336348909"></script>
 <script src="js/productos.js?v=e610468f94"></script>
-<script src="js/fotos-sugeridas.js?v=ab2ffcdc6a"></script>
-<script src="js/moog-productos.js?v=e72f367f60"></script>
-<script src="js/tienda.js?v=3ee77d2256"></script>
+<script>
+/* Fotos en revisión y datos MOOG (≈400 KB) solo los necesita el panel de administración:
+ * los clientes no los descargan. */
+if (location.hash.indexOf('#/admin') === 0) {
+  window.__datosAdminCargados = true;
+  document.write('<script src="js/fotos-sugeridas.js?v=ab2ffcdc6a"><\/script><script src="js/moog-productos.js?v=e72f367f60"><\/script>');
+}
+</script>
+<script src="js/tienda.js?v=c89e5b223d"></script>
 </body>
 </html>

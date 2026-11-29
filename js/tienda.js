@@ -2929,7 +2929,12 @@
     else if (raiz === 'producto') vistaProducto(arg);
     else if (raiz === 'carrito') vistaCarrito();
     else if (raiz === 'faq') vistaFAQ();
-    else if (raiz === 'admin') vistaAdmin();
+    else if (raiz === 'admin') {
+      // Los datos solo para el administrador (fotos en revisión, datos MOOG) se cargan al abrir el panel:
+      // si se entró a #/admin desde la tienda pública, se recarga para traerlos.
+      if (!window.__datosAdminCargados) { location.reload(); return; }
+      vistaAdmin();
+    }
     else vistaInicio();
     $$('#nav > a').forEach((a) => a.classList.toggle('active', a.dataset.ruta === hash));
     window.scrollTo(0, 0);

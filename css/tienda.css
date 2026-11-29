@@ -31,6 +31,7 @@
   --bad-bg:         #fef2f2;
   --ok-borde:       #9be2b4;
   --primary-borde:  #f0b48f;
+  --oferta:         #c84e08;  /* sticker "10% OFF" de kits en oferta: blanco sobre este naranja = 4.6:1 */
   --sombra-negra:   rgba(0,0,0,.4);   /* sombras sobre superficies oscuras */
   --velo:           rgba(0,0,0,.22);  /* oscurecer al pasar el ratón sobre naranja */
   --velo-modal:     rgba(0,0,0,.58);  /* fondo detrás de ventanas modales */
@@ -1060,7 +1061,7 @@ main.es-inicio + .footer {
   top: 8px;
   right: 8px;
   z-index: 3;
-  background: #f26a10;
+  background: var(--oferta);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
@@ -2396,6 +2397,11 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
 }
 
 @media (max-width: 768px) {
+  /* Objetivos táctiles de al menos 44 px en el celular */
+  .seccion-head > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .build-marca-tab { min-height: 44px; }
+  .mesetas-cerrar { width: 44px; height: 44px; }
+  .mesetas-prod-btn, .mesetas-acciones .btn { min-height: 44px; }
   main { padding: 20px 16px 64px; }
   .home-oscuro .home-contenedor { padding: 18px 16px 40px; }
   .home-claro .home-contenedor { padding: 38px 16px 56px; }
