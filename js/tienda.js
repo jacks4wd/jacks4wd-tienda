@@ -196,12 +196,16 @@
   }
 
   // Enlaces desplegables de una categoría (sin "Ver todo")
-  function enlacesCategoria(c) {
+  // compacto = versión para "Todas las categorías": sin sub-líneas, para que el mega-menú quepa en pantalla
+  function enlacesCategoria(c, compacto = false) {
     if (c.id === 'merch') {
       return merchTipos().map((t) =>
         `<a href="${hrefCat('merch', 'tipo=' + encodeURIComponent(t.id))}">${esc(t.nombre)}</a>` +
-        (t.generos ? GENEROS.map((g) => `<a class="sub" href="${hrefCat('merch', 'tipo=' + encodeURIComponent(t.id) + '&gen=' + g)}">${g}</a>`).join('') : '')
+        (t.generos && !compacto ? GENEROS.map((g) => `<a class="sub" href="${hrefCat('merch', 'tipo=' + encodeURIComponent(t.id) + '&gen=' + g)}">${g}</a>`).join('') : '')
       ).join('');
+    }
+    if (c.id === 'suspension' && compacto) {
+      return marcasSuspension().map((m) => `<a href="${hrefCat('suspension', 'marca=' + encodeURIComponent(m))}">${esc(m)}</a>`).join('');
     }
     if (c.id === 'suspension') {
       const subs = c.subcategorias || [];
@@ -228,12 +232,12 @@
     // Menús con muchos enlaces se reparten en 2 o 3 columnas en lugar de una lista larga que no cabe en pantalla
     const enlaces = new Map(cats.map((c) => [c.id, enlacesCategoria(c)]));
     const cuenta = (html) => (html.match(/<a /g) || []).length;
-    const columnas = (n) => (n > 16 ? ' cols-3' : n > 7 ? ' cols-2' : '');
+    const columnas = (n) => (n > 10 ? ' cols-3' : n > 6 ? ' cols-2' : '');
     bar.innerHTML = `
       <div class="nav-drop drop-todas">
         <button type="button" class="nav-drop-btn">Todas las categorías <span class="flecha">▾</span></button>
         <div class="nav-drop-menu mega">
-          ${cats.map((c) => `<div class="menu-grupo${cuenta(enlaces.get(c.id)) > 9 ? ' grupo-largo' : ''}"><a class="menu-grupo-titulo" href="${hrefCat(c.id)}">${esc(c.nombre)}</a>${enlaces.get(c.id)}</div>`).join('')}
+          ${cats.map((c) => { const html = enlacesCategoria(c, true); return `<div class="menu-grupo${cuenta(html) > 9 ? ' grupo-largo' : ''}"><a class="menu-grupo-titulo" href="${hrefCat(c.id)}">${esc(c.nombre)}</a>${html}</div>`; }).join('')}
         </div>
       </div>
       ${cats.map((c) => `
