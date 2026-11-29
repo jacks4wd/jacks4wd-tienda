@@ -23,7 +23,7 @@
     claveInvitado: 'jacks4wd',
     categorias: [
       { id: 'suspension', nombre: 'Kits de suspensión', shop: 'Suspension Parts', icono: '🔧', texto: 'Sistemas completos de suspensión para tu 4x4', subcategorias: [{ id: 'nitrocharger', nombre: 'Nitrocharger' }, { id: 'mt64', nombre: 'MT64' }, { id: 'bp51', nombre: 'BP-51' }] },
-      { id: 'partes', nombre: 'Partes de suspensión', shop: 'Suspension Parts', icono: '⚙️', texto: 'Brazos de control, amortiguadores, resortes y repuestos por separado', subcategorias: [{ id: 'mesetas', nombre: 'Brazos de control superiores / Mesetas' }, { id: 'amortiguadores', nombre: 'Amortiguadores' }, { id: 'resortes', nombre: 'Resortes' }, { id: 'barras', nombre: 'Barras estabilizadoras' }, { id: 'bujes', nombre: 'Bujes y rótulas' }] },
+      { id: 'partes', nombre: 'Partes de suspensión', shop: 'Suspension Parts', icono: '⚙️', texto: 'Brazos de control, amortiguadores, resortes y repuestos por separado', subcategorias: [{ id: 'mesetas', nombre: 'Brazos de control superiores / Mesetas' }, { id: 'amortiguadores', nombre: 'Amortiguadores' }, { id: 'resortes', nombre: 'Resortes' }] },
       { id: 'accesorio', nombre: 'Accesorios', shop: 'Accesorios', icono: '🛞', texto: 'Luces, winches y más', subcategorias: [{ id: 'luces', nombre: 'Luces' }, { id: 'winches', nombre: 'Winches' }, { id: 'protecciones', nombre: 'Protecciones' }] },
       { id: 'merch', nombre: 'Merch', shop: 'Merch', icono: '👕', texto: 'Ropa y stickers del taller' },
     ],
@@ -188,12 +188,11 @@
 
   // Marcas disponibles para kits de suspensión (todas las que tengan productos en suspensión + marcas automotrices registradas)
   function marcasSuspension() {
+    // Solo marcas que tienen kits de suspensión: las de luces, tapas, alfombras o tren delantero
+    // (Nacho, BAKFlip, WeatherTech, MOOG…) no van en este menú.
     const deProds = productos().filter((p) => p.categoria === 'suspension').map((p) => p.marca).filter(Boolean);
-    const soloMerch = new Set(
-      productos().filter((p) => p.categoria === 'merch').map((p) => p.marca).filter((m) => m && !deProds.includes(m))
-    );
-    const deCatalogo = marcas().map((m) => m.nombre).filter((n) => n && n.toLowerCase() !== 'jacks4wd' && !soloMerch.has(n));
-    return [...new Set([...deProds, ...deCatalogo])];
+    const orden = marcas().map((m) => m.nombre);
+    return [...new Set(deProds)].sort((a, b) => (orden.indexOf(a) + 1 || 999) - (orden.indexOf(b) + 1 || 999));
   }
 
   // Enlaces desplegables de una categoría (sin "Ver todo")
@@ -212,7 +211,8 @@
         const subsMarca = subs.filter((s) => productos().some((p) => p.categoria === 'suspension' && p.marca === m && p.subcategoria === s.id));
         const subLinks = subsMarca
           .map((s) => `<a class="sub" href="${hrefCat('suspension', 'marca=' + encodeURIComponent(m) + '&sub=' + encodeURIComponent(s.id))}">${esc(s.nombre)}</a>`).join('');
-        return `<a href="${hrefCat('suspension', 'marca=' + encodeURIComponent(m))}">${esc(m)}</a>${subLinks}`;
+        // Cada marca va en su propio bloque para que, en menús de varias columnas, no se separe de sus líneas
+        return `<div class="menu-sub-grupo"><a href="${hrefCat('suspension', 'marca=' + encodeURIComponent(m))}">${esc(m)}</a>${subLinks}</div>`;
       }).join('');
     }
     const subs = c.subcategorias || [];
@@ -225,19 +225,23 @@
   function pintarCatBar() {
     const bar = $('#catbar'); if (!bar) return;
     const cats = categorias().filter(categoriaPublica);
+    // Menús con muchos enlaces se reparten en 2 o 3 columnas en lugar de una lista larga que no cabe en pantalla
+    const enlaces = new Map(cats.map((c) => [c.id, enlacesCategoria(c)]));
+    const cuenta = (html) => (html.match(/<a /g) || []).length;
+    const columnas = (n) => (n > 16 ? ' cols-3' : n > 7 ? ' cols-2' : '');
     bar.innerHTML = `
       <div class="nav-drop drop-todas">
         <button type="button" class="nav-drop-btn">Todas las categorías <span class="flecha">▾</span></button>
         <div class="nav-drop-menu mega">
-          ${cats.map((c) => `<div class="menu-grupo"><a class="menu-grupo-titulo" href="${hrefCat(c.id)}">${esc(c.nombre)}</a>${enlacesCategoria(c)}</div>`).join('')}
+          ${cats.map((c) => `<div class="menu-grupo${cuenta(enlaces.get(c.id)) > 9 ? ' grupo-largo' : ''}"><a class="menu-grupo-titulo" href="${hrefCat(c.id)}">${esc(c.nombre)}</a>${enlaces.get(c.id)}</div>`).join('')}
         </div>
       </div>
       ${cats.map((c) => `
         <div class="nav-drop">
           <a class="nav-drop-btn" href="${hrefCat(c.id)}">${esc(c.nombre)} <span class="flecha">▾</span></a>
-          <div class="nav-drop-menu">
+          <div class="nav-drop-menu${columnas(cuenta(enlaces.get(c.id)))}">
             <a class="ver-todo" href="${hrefCat(c.id)}">Ver todo</a>
-            ${enlacesCategoria(c)}
+            ${enlaces.get(c.id)}
           </div>
         </div>`).join('')}
       <div class="menu-movil-extra">
@@ -3703,6 +3707,20 @@
         }
       });
       cfg.migradoMoog2 = true;
+      guardarCatalogoLocal();
+    }
+
+    // Migración (una vez, 28-11-2026): "Barras estabilizadoras" y "Bujes y rótulas" salen de Partes de
+    // suspensión porque ya están en Tren delantero (huesos, gomas, bujes, muñones). No tenían productos.
+    if (!cfg.migradoPartesSinTren1) {
+      const partes = (cfg.categorias || []).find((c) => c.id === 'partes');
+      if (partes && Array.isArray(partes.subcategorias)) {
+        const quitar = new Set(['barras', 'bujes']);
+        const enUso = new Set((catalogo.productos || []).filter((p) => p.categoria === 'partes').map((p) => p.subcategoria));
+        partes.subcategorias = partes.subcategorias.filter((s) => !quitar.has(s.id) || enUso.has(s.id));
+        if (/bujes|rótulas|barras/i.test(partes.texto || '')) partes.texto = 'Brazos de control (mesetas), amortiguadores y resortes por separado';
+      }
+      cfg.migradoPartesSinTren1 = true;
       guardarCatalogoLocal();
     }
 

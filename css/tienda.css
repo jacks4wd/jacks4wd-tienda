@@ -324,6 +324,24 @@ p { text-wrap: pretty; }
 }
 .catbar .nav-drop.cerrado .nav-drop-menu.mega { display: none !important; }
 .menu-grupo { display: flex; flex-direction: column; min-width: 155px; }
+
+/* Menús largos: los enlaces se reparten en columnas; si aun así no cabe, el menú hace scroll */
+.catbar .nav-drop-menu { max-height: calc(100vh - 170px); overflow-y: auto; overscroll-behavior: contain; }
+.catbar .nav-drop-menu.cols-2 { column-count: 2; column-gap: 8px; min-width: 460px; }
+.catbar .nav-drop-menu.cols-3 { column-count: 3; column-gap: 8px; min-width: 640px; }
+.catbar .nav-drop-menu.cols-2 a,
+.catbar .nav-drop-menu.cols-3 a,
+.catbar .menu-sub-grupo { break-inside: avoid; }
+.catbar .nav-drop-menu.cols-2 a.ver-todo,
+.catbar .nav-drop-menu.cols-3 a.ver-todo { column-span: all; }
+/* Los menús de la derecha se abren hacia la izquierda para no salirse de la pantalla */
+.catbar > .nav-drop:nth-last-child(-n+4) .nav-drop-menu.cols-2,
+.catbar > .nav-drop:nth-last-child(-n+4) .nav-drop-menu.cols-3 { left: auto; right: 0; }
+/* En "Todas las categorías", un grupo largo ocupa dos columnas */
+.catbar .menu-grupo.grupo-largo { display: block; grid-column: span 2; column-count: 2; column-gap: 8px; }
+.catbar .menu-grupo.grupo-largo .menu-grupo-titulo { display: block; column-span: all; }
+.catbar .menu-grupo.grupo-largo a,
+.catbar .menu-grupo.grupo-largo .menu-sub-grupo { break-inside: avoid; }
 .catbar .menu-grupo-titulo {
   font-family: var(--font-display);
   font-weight: 800;
@@ -2322,6 +2340,8 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
     position: static;
     display: none;
     min-width: 0;
+    column-count: auto;
+    max-height: none;
     padding: 0 12px 10px;
     background: transparent;
     border: 0;
