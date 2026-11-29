@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tienda · Jacks4WD</title>
-<meta name="description" content="Suspensiones, accesorios 4x4 y merch oficial de Jacks4WD.">
+<title>Jacks4WD · Suspensiones y accesorios 4x4 en Venezuela</title>
+<meta name="description" content="Kits de suspensión Old Man Emu, Bilstein, Dobinsons y Eibach, partes de tren delantero, accesorios 4x4 y merch oficial. Elige tu vehículo, pide por WhatsApp e instala en el taller Jacks4WD.">
+<link rel="canonical" href="https://jacks4wd.com/">
 <!-- Open Graph / redes sociales -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tienda Jacks4WD · Especialistas 4x4">
+<meta property="og:site_name" content="Jacks4WD">
+<meta property="og:locale" content="es_VE">
+<meta property="og:url" content="https://jacks4wd.com/">
+<meta property="og:title" content="Jacks4WD · Suspensiones y accesorios 4x4 en Venezuela">
 <meta property="og:description" content="Suspensiones, accesorios 4x4 y merch oficial. Pide directo por WhatsApp.">
-<meta property="og:image" content="img/logo.png">
+<meta property="og:image" content="https://jacks4wd.com/img/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Jacks4WD","url":"https://jacks4wd.com/","logo":"https://jacks4wd.com/img/logo.png","image":"https://jacks4wd.com/img/logo.png","description":"Taller y tienda 4x4: kits de suspensión, partes de tren delantero, accesorios y merch oficial.","telephone":"+58 414-2333535","address":{"@type":"PostalAddress","addressCountry":"VE"},"currenciesAccepted":"USD","paymentAccepted":"Pago Móvil, Zelle, Efectivo","sameAs":["https://instagram.com/jacks4wd"]}
+</script>
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="img/icono.png">
 <link rel="apple-touch-icon" href="img/icono-app.png">
@@ -20,7 +28,22 @@
 <!-- Catálogo y fotos viven en Supabase: abrir la conexión mientras carga la página ahorra la espera de la primera foto -->
 <link rel="preconnect" href="https://zdbajipgoultgcrxizyn.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zdbajipgoultgcrxizyn.supabase.co">
-<link rel="stylesheet" href="css/tienda.css?v=47dd33c455">
+<link rel="stylesheet" href="css/tienda.css?v=ea798ed463">
+<script>
+/* Precarga de la foto de portada recordada de la visita anterior: la imagen más grande del inicio
+ * empieza a bajar junto con el HTML en vez de esperar al catálogo (mejora el LCP). */
+(function () {
+  try {
+    var h = location.hash;
+    if (h && h !== '#/' && h !== '#') return;
+    var url = localStorage.getItem('jacks4wd-portada');
+    if (!url || !/^https:\/\/zdbajipgoultgcrxizyn\.supabase\.co\//.test(url)) return;
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'image'; l.href = url; l.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(l);
+  } catch (e) {}
+})();
+</script>
 <script>
 /* Modo pre-lanzamiento: redirige visitantes públicos a Instagram sin parpadeo,
  * pero permite el acceso inmediato con enlace de invitado (?invitado=...), enlace
@@ -53,6 +76,7 @@
 </script>
 </head>
 <body>
+<a class="saltar-contenido" href="#vista" onclick="event.preventDefault();var m=document.getElementById('vista');m.setAttribute('tabindex','-1');m.focus();">Saltar al contenido</a>
 <header class="topbar">
   <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="catbar">
     <svg class="ico-abrir" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -125,6 +149,6 @@ if (location.hash.indexOf('#/admin') === 0) {
   document.write('<script src="js/fotos-sugeridas.js?v=ab2ffcdc6a"><\/script><script src="js/moog-productos.js?v=e72f367f60"><\/script>');
 }
 </script>
-<script src="js/tienda.js?v=c89e5b223d"></script>
+<script src="js/tienda.js?v=c03c68335b"></script>
 </body>
 </html>

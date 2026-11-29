@@ -696,6 +696,8 @@
     const vehActivo = leerVehActivo();
     const catSusp = (categorias().find((c) => c.id === 'suspension') || categorias().find((c) => c.id !== 'merch') || categorias()[0] || {}).id || 'suspension';
     const heroStyle = cfg.heroFoto ? `style="--hero-bg-img: url('${esc(cfg.heroFoto)}')"` : '';
+    // Se recuerda la portada para que index.html la precargue en la próxima visita (mejora el LCP)
+    try { cfg.heroFoto ? localStorage.setItem('jacks4wd-portada', cfg.heroFoto) : localStorage.removeItem('jacks4wd-portada'); } catch { /* sin almacenamiento */ }
     const marcasVeh = [...new Set(vehs.map((v) => v.marca).filter(Boolean))];
     let marcaVehActiva = ''; // el carrusel arranca en "Todas"
 
@@ -1392,11 +1394,31 @@
   const _mesetasOmitidas = new Set();
   // Minimizado: se recuerda durante la visita para no tapar la página en cada vista
   const MESETAS_MIN_KEY = 'jacks4wd-mesetas-min';
-  const mesetasMinimizado = () => { try { return sessionStorage.getItem(MESETAS_MIN_KEY) === '1'; } catch { return false; } };
-  const guardarMesetasMinimizado = (v) => { try { v ? sessionStorage.setItem(MESETAS_MIN_KEY, '1') : sessionStorage.removeItem(MESETAS_MIN_KEY); } catch { /* sin almacenamiento */ } };
+  // '1' = minimizado, '0' = el cliente lo abrió a propósito, sin valor = según la pantalla
+  const mesetasEstadoGuardado = () => { try { return sessionStorage.getItem(MESETAS_MIN_KEY); } catch { return null; } };
+  const guardarMesetasMinimizado = (v) => { try { sessionStorage.setItem(MESETAS_MIN_KEY, v ? '1' : '0'); } catch { /* sin almacenamiento */ } };
+  // En celulares, pantallas angostas y el carrito la sugerencia empieza minimizada para no tapar
+  // la ficha ni el pedido; en escritorio ancho se abre sola.
+  const pantallaAngosta = () => typeof matchMedia === 'function' && matchMedia('(max-width: 1099px)').matches;
+  function mesetasMinimizado(modo) {
+    const guardado = mesetasEstadoGuardado();
+    if (modo === 'carrito') return false; // en el carrito va dentro de la página, no flota
+    if (guardado === '1') return true;
+    if (guardado === '0') return false;
+    return pantallaAngosta();
+  }
   function cerrarPopupMesetas() {
     const el = document.getElementById ? document.getElementById('mesetas-popup') : null;
     if (el && typeof el.remove === 'function') el.remove();
+    if (document.body && document.body.classList) document.body.classList.remove('con-mesetas');
+  }
+  // Escape minimiza la sugerencia abierta (no la descarta)
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const caja = document.getElementById('mesetas-popup');
+      if (caja && !caja.classList.contains('minimizado') && !caja.classList.contains('en-linea')) document.getElementById('mesetas-minimizar')?.click();
+    });
   }
   function carritoTieneMesetas() {
     return carrito.some((x) => {
@@ -1465,7 +1487,7 @@
     if (!document.body || !document.createElement) return;
     const caja = document.createElement('aside');
     caja.id = 'mesetas-popup';
-    caja.className = 'mesetas-popup' + (mesetasMinimizado() ? ' minimizado' : '');
+    caja.className = 'mesetas-popup' + (mesetasMinimizado(modo) ? ' minimizado' : '');
     caja.setAttribute('role', 'dialog');
     caja.setAttribute('aria-label', 'Sugerencia de brazos de control superiores');
     caja.innerHTML = `
@@ -1508,16 +1530,26 @@
         <button type="button" class="btn small ghost" id="mesetas-btn-faq">¿Por qué?</button>
       </div>
       </div>`;
-    document.body.appendChild(caja);
+    // En el carrito la sugerencia va debajo del resumen (no tapa "Pedir por WhatsApp");
+    // en las demás vistas flota en la esquina.
+    const vistaEl = modo === 'carrito' ? document.getElementById('vista') : null;
+    if (vistaEl) {
+      caja.classList.add('en-linea');
+      caja.querySelector('#mesetas-minimizar')?.setAttribute('hidden', '');
+      vistaEl.appendChild(caja);
+    } else {
+      document.body.appendChild(caja);
+      document.body.classList.add('con-mesetas');
+    }
 
     const btnExpandir = document.getElementById('mesetas-expandir');
     const btnMinimizar = document.getElementById('mesetas-minimizar');
-    const fijarMinimizado = (min) => {
+    const fijarMinimizado = (min, guardar = true) => {
       caja.classList.toggle('minimizado', min);
       btnExpandir.setAttribute('aria-expanded', String(!min));
-      guardarMesetasMinimizado(min);
+      if (guardar) guardarMesetasMinimizado(min);
     };
-    fijarMinimizado(caja.classList.contains('minimizado'));
+    fijarMinimizado(caja.classList.contains('minimizado'), false);
     btnMinimizar.onclick = () => { fijarMinimizado(true); btnExpandir.focus(); };
     btnExpandir.onclick = () => { fijarMinimizado(false); btnMinimizar.focus(); };
 
@@ -1562,7 +1594,7 @@
   function vistaCarrito() {
     const desc = clienteRegistrado();
     if (!carrito.length) {
-      $('#vista').innerHTML = `<h1>Carrito</h1><p class="vacio">Tu carrito está vacío.</p><div style="text-align:center"><a class="btn" href="#/catalogo/all">Ver productos</a></div>`;
+      $('#vista').innerHTML = `<h1>Tu pedido</h1><p class="vacio">Tu pedido está vacío.</p><div style="text-align:center"><a class="btn" href="#/catalogo/all">Ver productos</a></div>`;
       return;
     }
     const total = carrito.reduce((a, x) => { const p = productoPorId(x.id); return a + (p ? precioDe(p, x.variante) : 0) * x.cant; }, 0);
@@ -1592,11 +1624,12 @@
         <div class="fila"><span>Subtotal</span><span>${fmt(total)}</span></div>
         ${desc ? `<div class="fila"><span>Descuento (${desc.desc}%)</span><span>−${fmt(total - conDesc)}</span></div>` : ''}
         <div class="total"><span>Total</span><span>${fmt(conDesc)}</span></div>
-        <div class="pago-opciones" style="margin-top:12px">
+        <fieldset class="pago-opciones" style="margin-top:12px">
+          <legend>Forma de pago</legend>
           <label><input type="radio" name="pago" value="Pago Móvil" checked> Pago Móvil</label>
           <label><input type="radio" name="pago" value="Zelle"> Zelle</label>
           <label><input type="radio" name="pago" value="Efectivo al retirar"> Efectivo al retirar en el taller</label>
-        </div>
+        </fieldset>
         <button class="btn wa grande" id="btn-pedir" style="width:100%">Pedir por WhatsApp</button>
       </div>`;
     $$('#vista .cant button').forEach((b) => (b.onclick = () => {
@@ -2936,8 +2969,70 @@
       vistaAdmin();
     }
     else vistaInicio();
+    actualizarSEO(raiz, arg);
     $$('#nav > a').forEach((a) => a.classList.toggle('active', a.dataset.ruta === hash));
     window.scrollTo(0, 0);
+  }
+
+  // ===================== SEO POR VISTA =====================
+  // Título, descripción, canonical y datos estructurados (JSON-LD) según la vista. Google ejecuta
+  // el JavaScript, así que cada ficha muestra su propio título y su Product con precio en USD.
+  const SEO_BASE_TITULO = 'Jacks4WD · Suspensiones y accesorios 4x4 en Venezuela';
+  const SEO_BASE_DESC = 'Kits de suspensión Old Man Emu, Bilstein, Dobinsons y Eibach, partes de tren delantero, accesorios 4x4 y merch oficial. Elige tu vehículo, pide por WhatsApp e instala en el taller Jacks4WD.';
+  function fijarMeta(selector, crear, attr, valor) {
+    let el = document.head.querySelector(selector);
+    if (!el) { el = document.createElement(crear.tag); Object.entries(crear.attrs).forEach(([k, v]) => el.setAttribute(k, v)); document.head.appendChild(el); }
+    el.setAttribute(attr, valor);
+  }
+  function actualizarSEO(raiz, arg) {
+    if (!document.head || !document.head.querySelector) return;
+    const base = (CFG && CFG.urlPublica) || 'https://jacks4wd.com/';
+    const recortar = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+    let titulo = SEO_BASE_TITULO;
+    let desc = SEO_BASE_DESC;
+    let datos = null;
+    if (raiz === 'producto') {
+      const p = productoPorId(arg);
+      if (p) {
+        const [pMin, pMax] = rangoPrecios(p);
+        titulo = `${p.nombre} · Jacks4WD`;
+        desc = recortar(p.descripcion || `${p.nombre}${p.marca ? ' de ' + p.marca : ''}. Precio ${pMin !== pMax ? 'desde ' : ''}${fmt(pMin)} USD. Pide por WhatsApp e instala en el taller Jacks4WD.`, 158);
+        datos = {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: p.nombre,
+          ...(p.foto ? { image: [p.foto] } : {}),
+          ...(p.descripcion ? { description: recortar(p.descripcion, 500) } : {}),
+          ...(p.marca ? { brand: { '@type': 'Brand', name: p.marca } } : {}),
+          sku: p.id,
+          offers: {
+            '@type': pMin !== pMax ? 'AggregateOffer' : 'Offer',
+            priceCurrency: 'USD',
+            ...(pMin !== pMax ? { lowPrice: pMin, highPrice: pMax } : { price: pMin }),
+            availability: 'https://schema.org/InStock',
+            url: `${base}#/producto/${p.id}`,
+            seller: { '@type': 'Organization', name: 'Jacks4WD' },
+          },
+        };
+      }
+    } else if (raiz === 'catalogo') {
+      const cat = categorias().find((c) => c.id === arg);
+      if (cat) { titulo = `${cat.nombre} · Jacks4WD`; desc = recortar(`${cat.texto || cat.nombre}. ${SEO_BASE_DESC}`, 158); }
+      else titulo = 'Catálogo 4x4 · Jacks4WD';
+    } else if (raiz === 'faq') {
+      titulo = 'Preguntas frecuentes · Jacks4WD';
+    } else if (raiz === 'carrito') {
+      titulo = 'Tu pedido · Jacks4WD';
+    }
+    document.title = titulo;
+    fijarMeta('meta[name="description"]', { tag: 'meta', attrs: { name: 'description' } }, 'content', desc);
+    fijarMeta('meta[property="og:title"]', { tag: 'meta', attrs: { property: 'og:title' } }, 'content', titulo);
+    fijarMeta('meta[property="og:description"]', { tag: 'meta', attrs: { property: 'og:description' } }, 'content', desc);
+    let ld = document.getElementById('ld-vista');
+    if (datos) {
+      if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-vista'; document.head.appendChild(ld); }
+      ld.textContent = JSON.stringify(datos);
+    } else if (ld) ld.remove();
   }
 
   // ===================== ARRANQUE =====================
@@ -3953,7 +4048,10 @@
     // --- Foto del hero ---
     const hero = document.querySelector('.hero');
     if (hero && hero.style && typeof hero.style.setProperty === 'function') {
-      if (cfg.heroFoto) hero.style.setProperty('--hero-bg-img', `url("${cfg.heroFoto}")`);
+      if (cfg.heroFoto) {
+        hero.style.setProperty('--hero-bg-img', `url("${cfg.heroFoto}")`);
+        try { localStorage.setItem('jacks4wd-portada', cfg.heroFoto); } catch { /* sin almacenamiento */ }
+      }
       else hero.style.removeProperty('--hero-bg-img');
     }
 

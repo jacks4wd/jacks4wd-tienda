@@ -290,6 +290,12 @@ p { text-wrap: pretty; }
   font-size: var(--fs-ui);
   transition: background var(--trans);
 }
+/* Sobre el menú naranja el anillo naranja no se ve: aquí va blanco (WCAG 2.4.7 / 1.4.11) */
+.nav-drop-menu a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+  background: var(--velo);
+}
 .nav-drop-menu a:hover {
   background: var(--velo);
   color: #ffffff;
@@ -421,7 +427,28 @@ main.es-inicio + .footer {
 .seccion-head a {
   font-weight: 700;
   font-size: var(--fs-ui);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 28px; }
+/* Forma de pago agrupada (fieldset + legend) */
+fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
+.pago-opciones legend { padding: 0; margin-bottom: 4px; font-weight: 700; font-size: var(--fs-ui); }
+/* Enlace para saltar al contenido con teclado */
+.saltar-contenido {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  padding: 12px 16px;
+  background: #ffffff;
+  color: var(--texto);
+  font-weight: 700;
+  border-radius: var(--radio-sm);
+  box-shadow: var(--sombra-hover);
+}
+.saltar-contenido:focus { top: 12px; text-decoration: none; }
 .hint { color: var(--muted); font-size: var(--fs-ui); }
 .muted { color: var(--muted); }
 .vacio {
@@ -1955,6 +1982,18 @@ main.es-inicio + .footer {
   border-radius: 999px;
   cursor: pointer;
 }
+/* En el carrito: bloque dentro de la página, debajo del resumen */
+.mesetas-popup.en-linea {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  width: auto;
+  max-height: none;
+  margin-top: 20px;
+  box-shadow: none;
+  animation: none;
+}
 .mesetas-popup.minimizado .mesetas-pestana { display: inline-flex; }
 .mesetas-popup.minimizado .mesetas-cuerpo { display: none; }
 .mesetas-popup.minimizado:hover { border-color: var(--primary); }
@@ -2402,6 +2441,17 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
   .build-marca-tab { min-height: 44px; }
   .mesetas-cerrar { width: 44px; height: 44px; }
   .mesetas-prod-btn, .mesetas-acciones .btn { min-height: 44px; }
+  /* La sugerencia nunca tapa la pantalla entera; minimizada deja espacio al final de la página */
+  .mesetas-popup { right: 12px; bottom: 12px; max-height: 70vh; overflow-y: auto; }
+  .mesetas-popup.minimizado { min-height: 44px; }
+  body.con-mesetas { padding-bottom: 72px; }
+  /* Carrito: cantidad, quitar y forma de pago a 44 px */
+  .carrito-item .cant button { width: 44px; height: 44px; flex: none; }
+  .carrito-quitar { width: 44px; height: 44px; }
+  .pago-opciones label { min-height: 44px; }
+  .pago-opciones input[type="radio"] { width: 22px; height: 22px; }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .breadcrumb { margin-bottom: 4px; }
   main { padding: 20px 16px 64px; }
   .home-oscuro .home-contenedor { padding: 18px 16px 40px; }
   .home-claro .home-contenedor { padding: 38px 16px 56px; }
@@ -2442,6 +2492,14 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
 
 @media (max-width: 520px) {
   .arb-veh-form { grid-template-columns: 1fr; }
+  /* Catálogo en el celular: buscador por vehículo compacto (2 columnas, etiquetas solo para
+   * lectores de pantalla) para que los primeros productos asomen en la primera pantalla */
+  .arb-veh-bar.en-catalogo .arb-veh-form { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .arb-veh-bar.en-catalogo .arb-veh-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .arb-veh-bar.en-catalogo .arb-veh-top { margin-bottom: 10px; }
+  .cat-hero { padding: 14px 16px; }
   .arb-grid, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .card { padding: 10px; }
   .card .precio { font-size: var(--fs-lg); }
