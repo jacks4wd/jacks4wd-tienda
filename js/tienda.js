@@ -3687,6 +3687,25 @@
       guardarCatalogoLocal();
     }
 
+    // Migración (una vez, 28-11-2026): 1) descripciones de kits MOOG con cantidades por kit completo
+    // ("2 × Meseta superior" en vez de "1 × piloto / 1 × copiloto"); 2) la Grand Cherokee WJ no se vende:
+    // fuera sus piezas, su kit y la generación del vehículo.
+    if (!cfg.migradoMoog2 && Array.isArray(window.MOOG_PRODUCTOS)) {
+      const nuevos = new Map(window.MOOG_PRODUCTOS.map((p) => [p.id, p]));
+      (catalogo.productos || []).forEach((p) => {
+        const n = nuevos.get(p.id);
+        if (n && p.subcategoria === 'kits-tren' && n.descripcion) p.descripcion = n.descripcion;
+      });
+      catalogo.productos = (catalogo.productos || []).filter((p) => !/^moog-(kit-)?wj(-|$)/.test(p.id));
+      (catalogo.vehiculos || []).forEach((v) => {
+        if (v.marca === 'Jeep' && v.modelo === 'Grand Cherokee' && Array.isArray(v.generaciones)) {
+          v.generaciones = v.generaciones.filter((g) => !/\bWJ\b/.test(g.nombre || ''));
+        }
+      });
+      cfg.migradoMoog2 = true;
+      guardarCatalogoLocal();
+    }
+
     // Normalizador permanente de variantes/duplicados de modelos:
     // - "Autana" -> "Land Cruiser S80" (veh-toyota-autana)
     // - "Merú / Prado" / "Prado / Meru" / "Land Cruiser S90" -> "Land Cruiser Serie 90" (veh-toyota-meru-prado)

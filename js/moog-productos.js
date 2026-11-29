@@ -15,7 +15,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto (sin muñón)\n• 1 × Meseta inferior copiloto (sin muñón)\n• 2 × Muñón meseta inferior\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior (sin muñón)\n• 2 × Muñón meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -96,7 +96,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -171,7 +171,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora 1.29\" (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora 1.29\" (par)",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -234,97 +234,6 @@ window.MOOG_PRODUCTOS = [
                       ]
     },
     {
-        "id":  "moog-kit-wj",
-        "nombre":  "Kit de tren delantero MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "kits-tren",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  900,
-        "precioAntes":  1000,
-        "oferta":  "10% OFF",
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "Incluye:\n• 2 × Brazo (meseta) superior\n• 2 × Brazo (meseta) inferior\n• 2 × Muñón superior (1/2 grado)\n• 2 × Muñón inferior\n• 1 × Terminal ext. inferior derecho\n• 1 × Terminal ext. superior derecho\n• 1 × Terminal ext. delantero izquierdo\n• 1 × Terminal ext. trasero izquierdo\n• 1 × Barra de suspensión (track bar)\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "2×MG0101 · 2×MG0100 · 2×MG0102 · 2×MG0103 · 1×MG0108 · 1×MG0109 · 1×MG0110 · 1×MG0111 · 1×MG0107 · 2×MG0106 · 1×MG0104",
-        "piezasKit":  [
-                          {
-                              "codigo":  "MG0101",
-                              "cant":  2,
-                              "id":  "moog-wj-brazo-sup"
-                          },
-                          {
-                              "codigo":  "MG0100",
-                              "cant":  2,
-                              "id":  "moog-wj-brazo-inf"
-                          },
-                          {
-                              "codigo":  "MG0102",
-                              "cant":  2,
-                              "id":  "moog-wj-munon-sup"
-                          },
-                          {
-                              "codigo":  "MG0103",
-                              "cant":  2,
-                              "id":  "moog-wj-munon-inf"
-                          },
-                          {
-                              "codigo":  "MG0108",
-                              "cant":  1,
-                              "id":  "moog-wj-terminal-ext"
-                          },
-                          {
-                              "codigo":  "MG0109",
-                              "cant":  1,
-                              "id":  "moog-wj-terminal-ext"
-                          },
-                          {
-                              "codigo":  "MG0110",
-                              "cant":  1,
-                              "id":  "moog-wj-terminal-ext"
-                          },
-                          {
-                              "codigo":  "MG0111",
-                              "cant":  1,
-                              "id":  "moog-wj-terminal-ext"
-                          },
-                          {
-                              "codigo":  "MG0107",
-                              "cant":  1,
-                              "id":  "moog-wj-track-bar"
-                          },
-                          {
-                              "codigo":  "MG0106",
-                              "cant":  2,
-                              "id":  "moog-wj-hueso"
-                          },
-                          {
-                              "codigo":  "MG0104",
-                              "cant":  1,
-                              "id":  "moog-wj-gomas"
-                          }
-                      ]
-    },
-    {
         "id":  "moog-kit-kk",
         "nombre":  "Kit de tren delantero MOOG Cherokee KK (Liberty) 2008-2014",
         "categoria":  "tren",
@@ -338,7 +247,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora 34 mm (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora 34 mm (par)",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -420,7 +329,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 1 × Meseta inferior piloto (sin muñón)\n• 1 × Meseta inferior copiloto (sin muñón)\n• 2 × Muñón inferior 2002-2004\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno 2002-2005\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior (sin muñón)\n• 2 × Muñón inferior 2002-2004\n• 2 × Terminal externo\n• 2 × Terminal interno 2002-2005\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -498,7 +407,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 1 × Meseta inferior piloto (sin muñón)\n• 1 × Meseta inferior copiloto (sin muñón)\n• 2 × Muñón inferior 2005-2007\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno 2006-2007 (2005 usa MG0175)\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior (sin muñón)\n• 2 × Muñón inferior 2005-2007\n• 2 × Terminal externo\n• 2 × Terminal interno 2006-2007\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Jeep",
@@ -576,7 +485,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Hueso barra piloto\n• 1 × Hueso barra copiloto\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -668,7 +577,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto (no Kinetic)\n• 1 × Meseta inferior copiloto (no Kinetic)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Hueso barra piloto\n• 1 × Hueso barra copiloto\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior (no Kinetic)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -771,7 +680,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto (Kinetic)\n• 1 × Meseta inferior copiloto (Kinetic)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Gomas externas barra (KDSS) (par)\n• 1 × Gomas internas barra (KDSS) (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior (Kinetic)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Gomas externas barra (KDSS) (par)\n• 1 × Gomas internas barra (KDSS) (par)",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -856,7 +765,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 1 × Hueso barra piloto\n• 1 × Hueso barra copiloto\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -972,7 +881,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto (sin muñón)\n• 1 × Meseta superior copiloto (sin muñón)\n• 2 × Muñón superior\n• 1 × Meseta inferior piloto (sin muñón)\n• 1 × Meseta inferior copiloto (sin muñón)\n• 1 × Muñón inferior piloto\n• 1 × Muñón inferior copiloto\n• 1 × Terminal externo piloto\n• 1 × Terminal externo copiloto\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior (sin muñón)\n• 2 × Muñón superior\n• 2 × Meseta inferior (sin muñón)\n• 2 × Muñón inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -1076,7 +985,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 2 × Muñón meseta inferior (atornillado, va aparte)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Hueso barra piloto\n• 1 × Hueso barra copiloto",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Muñón meseta inferior (atornillado)\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
@@ -1177,7 +1086,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta superior piloto\n• 1 × Meseta superior copiloto\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta superior\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Ford",
@@ -1251,7 +1160,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 1 × Meseta inferior piloto\n• 1 × Meseta inferior copiloto\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Hueso barra piloto\n• 1 × Hueso barra copiloto\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Meseta inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Ford",
@@ -1320,7 +1229,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 2 × Muñón superior\n• 2 × Muñón inferior\n• 1 × Terminal externo piloto 1-9/16\"\n• 1 × Terminal externo copiloto 1-9/16\"\n• 1 × Barra de dirección (drag link)\n• 1 × Track bar\n• 1 × Muñón track bar\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
+        "descripcion":  "Incluye:\n• 2 × Muñón superior\n• 2 × Muñón inferior\n• 2 × Terminal externo 1-9/16\"\n• 1 × Barra de dirección (drag link)\n• 1 × Track bar\n• 1 × Muñón track bar\n• 2 × Hueso barra estabilizadora\n• 1 × Gomas barra estabilizadora (par)",
         "compatibles":  [
                             {
                                 "marca":  "Ford",
@@ -1400,7 +1309,7 @@ window.MOOG_PRODUCTOS = [
         "fotosExtra":  [
 
                        ],
-        "descripcion":  "Incluye:\n• 2 × Muñón superior\n• 2 × Muñón inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 1 × Hueso barra derecho\n• 1 × Hueso barra izquierdo",
+        "descripcion":  "Incluye:\n• 2 × Muñón superior\n• 2 × Muñón inferior\n• 2 × Terminal externo\n• 2 × Terminal interno\n• 2 × Hueso barra estabilizadora",
         "compatibles":  [
                             {
                                 "marca":  "Chevrolet",
@@ -2616,350 +2525,6 @@ window.MOOG_PRODUCTOS = [
         "opciones":  null,
         "revision":  true,
         "codigoLista":  "MG0070"
-    },
-    {
-        "id":  "moog-wj-brazo-sup",
-        "nombre":  "Brazo de control (meseta) superior MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "mesetas-sup",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  65,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0101"
-    },
-    {
-        "id":  "moog-wj-brazo-inf",
-        "nombre":  "Brazo de control (meseta) inferior MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "mesetas-inf",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  75,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0100"
-    },
-    {
-        "id":  "moog-wj-munon-sup",
-        "nombre":  "Muñón superior 1/2 grado MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "munones",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  120,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0102"
-    },
-    {
-        "id":  "moog-wj-munon-inf",
-        "nombre":  "Muñón inferior MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "munones",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  65,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0103"
-    },
-    {
-        "id":  "moog-wj-gomas",
-        "nombre":  "Gomas de barra estabilizadora MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "gomas",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  20,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0104"
-    },
-    {
-        "id":  "moog-wj-buje-track",
-        "nombre":  "Buje de barra de suspensión (track bar) MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "bujes",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  25,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0105"
-    },
-    {
-        "id":  "moog-wj-hueso",
-        "nombre":  "Hueso (barra link) de barra estabilizadora MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "huesos",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  25,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0106"
-    },
-    {
-        "id":  "moog-wj-track-bar",
-        "nombre":  "Barra de suspensión (track bar) MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "direccion",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  100,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0107"
-    },
-    {
-        "id":  "moog-wj-terminal-ext",
-        "nombre":  "Terminal externo de dirección con grasera MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "terminales-ext",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  40,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  {
-                         "nombre":  "Posición",
-                         "valores":  [
-                                         "Inferior derecho",
-                                         "Superior derecho",
-                                         "Delantero izquierdo",
-                                         "Trasero izquierdo"
-                                     ],
-                         "precios":  {
-                                         "Inferior derecho":  50,
-                                         "Superior derecho":  50,
-                                         "Delantero izquierdo":  40,
-                                         "Trasero izquierdo":  40
-                                     }
-                     },
-        "revision":  true,
-        "codigoLista":  "Inferior derecho: MG0108 · Superior derecho: MG0109 · Delantero izquierdo: MG0110 · Trasero izquierdo: MG0111"
-    },
-    {
-        "id":  "moog-wj-barra-direccion",
-        "nombre":  "Barra de dirección MOOG Grand Cherokee WJ 1999-2004",
-        "categoria":  "tren",
-        "subcategoria":  "direccion",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  55,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Jeep",
-                                "modelo":  "Grand Cherokee",
-                                "genNombre":  "2da gen. WJ \"Millenium\"",
-                                "anios":  [
-                                              1999,
-                                              2000,
-                                              2001,
-                                              2002,
-                                              2003,
-                                              2004
-                                          ]
-                            }
-                        ],
-        "opciones":  {
-                         "nombre":  "Posición",
-                         "valores":  [
-                                         "Inferior",
-                                         "Superior"
-                                     ],
-                         "precios":  {
-                                         "Inferior":  85,
-                                         "Superior":  55
-                                     }
-                     },
-        "revision":  true,
-        "codigoLista":  "Inferior: MG0112 · Superior: MG0113"
     },
     {
         "id":  "moog-kk-meseta-sup",

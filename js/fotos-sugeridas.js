@@ -564,34 +564,6 @@ const FOTOS_SUGERIDAS = [
     fecha: '2026-11-27',
   },
   {
-    id: 'moog-wj-brazo-sup',
-    foto: 'img/productos/moog-wj-brazo-sup.jpg',
-    fuentes: ['https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-front-upper-control-arm-t14-643503'],
-    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG RK640797, identificada buscando por la descripción de la lista (el código de la lista no es el SKU real). Comprueba que coincida con la pieza que entrega el proveedor.',
-    fecha: '2026-11-27',
-  },
-  {
-    id: 'moog-wj-brazo-inf',
-    foto: 'img/productos/moog-wj-brazo-inf.jpg',
-    fuentes: ['https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-front-lower-control-arm-t14-643502'],
-    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG RK640773, identificada buscando por la descripción de la lista (el código de la lista no es el SKU real). Comprueba que coincida con la pieza que entrega el proveedor.',
-    fecha: '2026-11-27',
-  },
-  {
-    id: 'moog-wj-terminal-ext',
-    foto: 'img/productos/moog-wj-terminal-ext.jpg',
-    fuentes: ['https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-right-upper-outer-tie-rod-end-t14-645975'],
-    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG ES3474, identificada buscando por la descripción de la lista (el código de la lista no es el SKU real). Comprueba que coincida con la pieza que entrega el proveedor.',
-    fecha: '2026-11-27',
-  },
-  {
-    id: 'moog-wj-gomas',
-    foto: 'img/productos/moog-wj-gomas.jpg',
-    fuentes: ['https://www.autobarn.net/products/moog-chassis-juego-de-gomas-de-barra-estabilizadora-pa-mok7410'],
-    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG K7410, identificada buscando por la descripción de la lista (el código de la lista no es el SKU real). Comprueba que coincida con la pieza que entrega el proveedor.',
-    fecha: '2026-11-27',
-  },
-  {
     id: 'moog-kk-meseta-sup',
     foto: 'img/productos/moog-kk-meseta-sup.jpg',
     fuentes: ['https://www.autobarn.net/products/moog-moog-07-11-dodge-nitro-front-right-upper-control-arm-t14-642965'],
@@ -1058,13 +1030,6 @@ const FOTOS_SUGERIDAS = [
     foto: 'img/productos/moog-kit-wk-v2.jpg',
     fuentes: ['https://www.autobarn.net/products/moog-moog-06-10-jeep-commander-front-upper-control-arm-t14-642616', 'https://www.autobarn.net/products/moog-moog-06-10-jeep-commander-front-right-outer-right-outer-tie-rod-end-t14-646211', 'https://www.autobarn.net/products/moog-moog-08-10-jeep-commander-front-inner-inner-tie-rod-end-t14-646409'],
     nota: 'Foto estilo kit MOOG armada con las fotos oficiales de cada pieza (pares izquierda/derecha) y el logo MOOG oficial, sin vehículo. Faltan 3 tipo(s) de pieza del kit en la foto porque no hay foto oficial de esa pieza.',
-    fecha: '2026-11-27',
-  },
-  {
-    id: 'moog-kit-wj',
-    foto: 'img/productos/moog-kit-wj-v2.jpg',
-    fuentes: ['https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-front-upper-control-arm-t14-643503', 'https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-front-lower-control-arm-t14-643502', 'https://www.autobarn.net/products/moog-moog-99-04-jeep-grand-cherokee-right-upper-outer-tie-rod-end-t14-645975'],
-    nota: 'Foto estilo kit MOOG armada con las fotos oficiales de cada pieza (pares izquierda/derecha) y el logo MOOG oficial, sin vehículo. Faltan 4 tipo(s) de pieza del kit en la foto porque no hay foto oficial de esa pieza.',
     fecha: '2026-11-27',
   },
   {
