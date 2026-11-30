@@ -1298,4 +1298,25 @@ const FOTOS_SUGERIDAS = [
     nota: 'Otra foto oficial distinta a la que rechazaste. Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG 513324, identificada buscando por la descripción de la lista. Comprueba que coincida con la pieza que entrega el proveedor.',
     fecha: '2026-11-30',
   },
+  {
+    id: 'moog-roraima-terminal-ext',
+    foto: 'img/productos/moog-roraima-terminal-ext.jpg',
+    fuentes: ['https://www.autobarn.net/products/moog-moog-08-20-lexus-lx570-front-right-outer-right-outer-tie-rod-t14-646561'],
+    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG ES800314 para Land Cruiser Serie 200 / Lexus LX570 2008-2021, identificada por la descripción de la lista. Comprueba que coincida con la pieza que entrega el proveedor.',
+    fecha: '2026-11-30',
+  },
+  {
+    id: 'moog-roraima-munon-inf',
+    foto: 'img/productos/moog-roraima-munon-inf.jpg',
+    fuentes: ['https://www.autobarn.net/products/moog-chassis-r-tula-de-suspensi-n-pa-mok500224'],
+    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG K500224 para Land Cruiser Serie 200 / Lexus LX570 2008-2021, identificada por la descripción de la lista. Comprueba que coincida con la pieza que entrega el proveedor.',
+    fecha: '2026-11-30',
+  },
+  {
+    id: 'moog-roraima-rolinera',
+    foto: 'img/productos/moog-roraima-rolinera.jpg',
+    fuentes: ['https://www.autobarn.net/products/moog-moog-08-19-lexus-lx570-front-hub-assembly-t14-652115'],
+    nota: 'Foto de estudio oficial MOOG (fondo blanco). Pieza MOOG 515103 para Land Cruiser Serie 200 / Lexus LX570 2008-2021, identificada por la descripción de la lista. Comprueba que coincida con la pieza que entrega el proveedor.',
+    fecha: '2026-11-30',
+  },
 ];
