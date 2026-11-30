@@ -3890,6 +3890,72 @@
       guardarCatalogoLocal();
     }
 
+    // Migración (una vez, 30-11-2026): kits OME de la lista "Lista de precios Taller OME" que faltaban
+    // (se habían borrado en la limpieza de productos sin foto). Precio = precio detal. Sin medio kits.
+    if (!cfg.migradoOMEFaltantes1) {
+      const V = (modelo, gen, a1, a2) => {
+        const v = (catalogo.vehiculos || []).find((x) => x.modelo === modelo);
+        const g = gen ? (v?.generaciones || []).find((x) => String(x.nombre || '').toLowerCase().includes(gen.toLowerCase())) : null;
+        const c = { marca: v?.marca || 'Toyota', modelo };
+        if (g) c.genNombre = g.nombre;
+        c.anios = a1 ? Array.from({ length: a2 - a1 + 1 }, (_, i) => a1 + i) : [];
+        return c;
+      };
+      const op = (nombre, pares) => ({ nombre, valores: pares.map((p) => p[0]), precios: Object.fromEntries(pares) });
+      const K = (id, sub, nombre, precio, altura, compatibles, opciones = null) =>
+        ({ id: `ome-${id}`, nombre: `Kit de Suspensión ${nombre}`, categoria: 'suspension', subcategoria: sub, marca: 'Old Man Emu', altura, precio, foto: '', fotosExtra: [], descripcion: '', compatibles, opciones });
+      const bolsas = (a, b, c) => [['Estándar', a], ['Con bolsas de aire', b], ['Con bolsas de aire, módulo y kit espiche', c]];
+      const nuevos = [
+        // Nitrocharger
+        K('nitrocharger-lc200', 'nitrocharger', 'Nitrocharger Land Cruiser Serie 200 (Roraima)', 1405, '2"', [V('Land Cruiser Serie 200')]),
+        K('nitrocharger-grand-cherokee-wk2-2016', 'nitrocharger', 'Nitrocharger Grand Cherokee WK2 2016+', 1725, '1.5"', [V('Grand Cherokee', 'WK2', 2016, 2021), V('Grand Cherokee', '4G')]),
+        K('nitrocharger-commander', 'nitrocharger', 'Nitrocharger Jeep Commander 2006-2010', 1268, '2"', [V('Grand Cherokee', 'Commander', 2006, 2010)]),
+        K('nitrocharger-rubicon-jk', 'nitrocharger', 'Nitrocharger Rubicon / Wrangler JK 2010-2016 (2 y 4 puertas)', 1419, '2"', [V('Rubicon / Wrangler JK', '', 2010, 2016)]),
+        K('nitrocharger-rubicon-jl-4', 'nitrocharger', 'Nitrocharger 4" Rubicon / Wrangler JL (2 y 4 puertas)', 2552, '4"', [V('Rubicon / Wrangler JL')]),
+        K('nitrocharger-montero-dakar', 'nitrocharger', 'Nitrocharger Montero Dakar', 1608, '2"', [V('Montero / Pajero', 'Dakar')], op('Versión', [['Estándar', 1608], ['Con gemelos', 1803]])),
+        K('nitrocharger-montero-sport-14-23', 'nitrocharger', 'Nitrocharger Montero Sport 2014-2023 Medium', 1335, '2"', [V('Montero / Pajero', 'Sport', 2014, 2023)]),
+        K('nitrocharger-montero-limited', 'nitrocharger', 'Nitrocharger Montero Limited', 1400, '2"', [V('Montero / Pajero', 'Limited')]),
+        K('nitrocharger-l200-soft', 'nitrocharger', 'Nitrocharger Mitsubishi L200 Soft', 2219, '2"', [V('L200', '2015')]),
+        K('nitrocharger-pathfinder', 'nitrocharger', 'Nitrocharger Nissan Pathfinder', 1380, '2"', [V('Pathfinder')]),
+        K('nitrocharger-f250-f350', 'nitrocharger', 'Nitrocharger 2" F-250 / F-350 2005-2015', 1035, '2"', [V('F-250 / F-350', '', 2005, 2015)]),
+        K('nitrocharger-bronco', 'nitrocharger', 'Nitrocharger Ford Bronco 2021+', 2081, '2"', [V('Bronco', '', 2021, 2026)]),
+        K('nitrocharger-bt50', 'nitrocharger', 'Nitrocharger Mazda BT-50 2006-2011', 1595, '2"', [V('BT-50', '', 2006, 2011)]),
+        K('nitrocharger-kaicene-f70', 'nitrocharger', 'Nitrocharger Changan Kaicene F70', 2163, '2"', [V('Kaicene F70')]),
+        K('nitrocharger-dongfeng', 'nitrocharger', 'Nitrocharger Dongfeng Pick-up 2021+', 1964, '2"', [V('Dongfeng Pick-up')]),
+        // BP-51
+        K('bp51-machito-s71', 'bp51', 'BP-51 Machito Serie 71 2002-2009', 4763, '2"', [V('Land Cruiser 70 series', 'S71', 2002, 2009)]),
+        K('bp51-machito-s76', 'bp51', 'BP-51 Machito Serie 76 (4 puertas)', 5063, '2"', [V('Land Cruiser 70 series', 'S76')]),
+        K('bp51-hembrita-78-79', 'bp51', 'BP-51 Hembrita Serie 78/79', 5171, '2"', [V('Land Cruiser 70 series', 'S79')], op('Versión', bolsas(5171, 6131, 6586))),
+        K('bp51-hilux-kavak', 'bp51', 'BP-51 Hilux Kavak 2006-2015', 4812, '2"', [V('Hilux', 'Kavak')]),
+        K('bp51-hilux-revo', 'bp51', 'BP-51 Hilux Revo 2016+', 5258, '2"', [V('Hilux', 'Revo')], op('Versión', bolsas(5258, 6148, 6604))),
+        K('bp51-tacoma-16-23', 'bp51', 'BP-51 Tacoma 2016-2023', 4927, '2"', [V('Tacoma', '2016')]),
+        K('bp51-tacoma-2024', 'bp51', 'BP-51 Tacoma 2024+', 5157, '2"', [V('Tacoma', '2024')]),
+        K('bp51-tundra-07-21', 'bp51', 'BP-51 Tundra 2007-2021', 5306, '2"', [V('Tundra', '2007')]),
+        K('bp51-patrol-y61', 'bp51', 'BP-51 4" Nissan Patrol Y61', 4220, '4"', [V('Patrol Y61')]),
+        K('bp51-rubicon-jl', 'bp51', 'BP-51 Rubicon / Wrangler JL 4 puertas 2018-2023', 4980, '2.5"', [V('Rubicon / Wrangler JL', '', 2018, 2023)]),
+        K('bp51-ranger-px3', 'bp51', 'BP-51 Ford Ranger PX3 2012-2022', 5125, '2"', [V('Ranger', 'PX3')]),
+        K('bp51-ranger-my22', 'bp51', 'BP-51 Ford Ranger MY22 2023+', 5282, '2"', [V('Ranger', 'MY22')]),
+        // MT64
+        K('mt64-fortuner-dubai', 'mt64', 'MT64 Fortuner Dubai', 2597, '2"', [V('Fortuner', '2da')]),
+        K('mt64-4runner-2025-con-mesetas', 'mt64', 'MT64 4Runner 2025+ con Mesetas Superiores', 3896, '2"–3"', [V('4Runner', '6ta')]),
+        K('mt64-lc250', 'mt64', 'MT64 LC250', 2702, '2"–3"', [V('Land Cruiser LC250')], op('Versión', [['2" 2.8 Diesel Medium', 2702], ['3" Hybrid i-FORCE MAX', 3882]])),
+        K('mt64-lc300', 'mt64', 'MT64 Land Cruiser 300 2022+', 2610, '2"', [V('Land Cruiser 300')], op('Versión', [['Estándar', 2610], ['HD', 2695]])),
+        K('mt64-hilux-revo', 'mt64', 'MT64 Hilux Revo 2016+', 3488, '2"', [V('Hilux', 'Revo')], op('Versión', [['Estándar', 3488], ['HD', 3607], ['Con bolsas de aire', 4378], ['Con bolsas de aire, módulo y kit espiche', 4833]])),
+        K('mt64-tacoma-16-23', 'mt64', 'MT64 Tacoma 2016-2023', 3251, '2"', [V('Tacoma', '2016')]),
+        K('mt64-tacoma-2024', 'mt64', 'MT64 3" Tacoma 2024+', 4270, '3"', [V('Tacoma', '2024')]),
+        K('mt64-tundra-2022', 'mt64', 'MT64 Tundra 2022+', 3602, '2"', [V('Tundra', '2022')]),
+        K('mt64-machito-s71', 'mt64', 'MT64 Machito Serie 71 2002-2009', 3699, '2"', [V('Land Cruiser 70 series', 'S71', 2002, 2009)]),
+        K('mt64-machito-s76', 'mt64', 'MT64 Machito Serie 76 2010-2024', 3999, '2"', [V('Land Cruiser 70 series', 'S76')]),
+        K('mt64-machito-78-79', 'mt64', 'MT64 Machito Serie 78/79 2010-2024', 4106, '2"', [V('Land Cruiser 70 series', 'S79')], op('Versión', bolsas(4106, 5066, 5521))),
+        K('mt64-ranger-my22', 'mt64', 'MT64 Ford Ranger MY22 2023+', 3661, '2"', [V('Ranger', 'MY22')]),
+        K('mt64-everest-con-mesetas', 'mt64', 'MT64 Ford Everest con Mesetas Superiores', 3440, '2"', [V('Everest')]),
+      ];
+      const existentes = new Set((catalogo.productos || []).map((p) => p.id));
+      nuevos.forEach((p) => { if (!existentes.has(p.id)) catalogo.productos.push(p); });
+      cfg.migradoOMEFaltantes1 = true;
+      guardarCatalogoLocal();
+    }
+
     // Normalizador permanente de variantes/duplicados de modelos:
     // - "Autana" -> "Land Cruiser S80" (veh-toyota-autana)
     // - "Merú / Prado" / "Prado / Meru" / "Land Cruiser S90" -> "Land Cruiser Serie 90" (veh-toyota-meru-prado)
