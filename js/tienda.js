@@ -3828,6 +3828,47 @@
       guardarCatalogoLocal();
     }
 
+    // Migración (una vez, 30-11-2026): foco en vehículos con rotación.
+    // 1) Fuera la Chevrolet Luv D-Max (vehículo, kit de suspensión y tren delantero).
+    // 2) Fuera las piezas MOOG de Explorer 2006-2010; las gomas 2006-2015 quedan solo para 2011-2015.
+    // 3) Kits de suspensión mal asociados: Fortuner Nacional sin la 2da gen., Gladiator JT (no está en la
+    //    tienda) fuera, FJ por años en kits de 4Runner, Eibach Tundra 2007-2015 por años, nombre WK2 2011-2016.
+    if (!cfg.migradoRotacion1) {
+      const esDmax = (c) => c.marca === 'Chevrolet' && /d-?max/i.test(c.modelo || '');
+      const quitar = new Set(['dob-mra-jeep-gladiator-jt']);
+      (catalogo.productos || []).forEach((p) => {
+        if (/^moog-(kit-)?explorer-06(-|$)/.test(p.id) || /^moog-(kit-)?dmax(-|$)/.test(p.id)) quitar.add(p.id);
+        if (p.categoria === 'suspension' && (p.compatibles || []).length && p.compatibles.every(esDmax)) quitar.add(p.id);
+      });
+      catalogo.productos = (catalogo.productos || []).filter((p) => !quitar.has(p.id));
+      (catalogo.productos || []).forEach((p) => {
+        if (Array.isArray(p.compatibles)) p.compatibles = p.compatibles.filter((c) => !esDmax(c));
+      });
+      catalogo.vehiculos = (catalogo.vehiculos || []).filter((v) => !esDmax(v));
+      const prod = (id) => (catalogo.productos || []).find((p) => p.id === id);
+      const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+      const gomasExp = prod('moog-explorer-gomas');
+      if (gomasExp) {
+        gomasExp.compatibles = (gomasExp.compatibles || []).filter((c) => !(c.modelo === 'Explorer' && (c.anios || []).includes(2006)));
+        gomasExp.nombre = 'Gomas de barra estabilizadora MOOG Explorer 2011-2015 (par)';
+      }
+      const fortNac = prod('ome-nitrocharger-fortuner-2006-2020-nacional-medium');
+      if (fortNac) fortNac.compatibles = (fortNac.compatibles || []).filter((c) => !/2da/i.test(c.genNombre || ''));
+      const fjAnios = { 'ome-nitrocharger-4runner-fj-2006-2010': rango(2006, 2009), 'ome-mt64-4runner-2003-fj-2006-2009': rango(2006, 2009),
+        'ome-bp51-4runner-2010-2024-fj-2010-2016': rango(2010, 2016), 'ome-mt64-4runner-10-24-prado-150-fj-2010': rango(2010, 2016) };
+      Object.entries(fjAnios).forEach(([id, anios]) => {
+        (prod(id)?.compatibles || []).forEach((c) => { if (c.modelo === 'FJ Cruiser') c.anios = anios; });
+      });
+      const eibTundra = prod('eibach-pro-truck-lift-stage1-tundra-2007-2015');
+      if (eibTundra) (eibTundra.compatibles || []).forEach((c) => { if (c.modelo === 'Tundra') c.anios = rango(2007, 2015); });
+      const wk2 = prod('ome-nitrocharger-grand-cherokee-wk2-10-16');
+      if (wk2) wk2.nombre = 'Kit de Suspensión Nitrocharger Grand Cherokee WK2 2011-2016';
+      const bil = prod('pmwtzi6brfjd0im');
+      if (bil) (bil.compatibles || []).forEach((c) => { if (c.modelo === 'Prado S150' && c.genNombre === '2010+') delete c.genNombre; });
+      cfg.migradoRotacion1 = true;
+      guardarCatalogoLocal();
+    }
+
     // Normalizador permanente de variantes/duplicados de modelos:
     // - "Autana" -> "Land Cruiser S80" (veh-toyota-autana)
     // - "Merú / Prado" / "Prado / Meru" / "Land Cruiser S90" -> "Land Cruiser Serie 90" (veh-toyota-meru-prado)

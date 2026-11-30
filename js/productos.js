@@ -358,13 +358,6 @@ const VEHICULOS = [
     "generaciones": []
   },
   {
-    "id": "veh-chevrolet-luv-dmax",
-    "marca": "Chevrolet",
-    "modelo": "Luv D-Max",
-    "foto": "",
-    "generaciones": []
-  },
-  {
     "id": "veh-mazda-bt50",
     "marca": "Mazda",
     "modelo": "BT-50",
