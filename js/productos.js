@@ -153,7 +153,7 @@ const VEHICULOS = [
   {
     "id": "veh-toyota-roraima-s200",
     "marca": "Toyota",
-    "modelo": "Roraima Serie 200",
+    "modelo": "Land Cruiser Serie 200",
     "foto": "",
     "generaciones": []
   },

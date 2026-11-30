@@ -3780,7 +3780,6 @@
             { id: 'bujes', nombre: 'Bujes' },
             { id: 'rolineras', nombre: 'Rolineras y mozos' },
             { id: 'direccion', nombre: 'Dirección y track bar' },
-            { id: 'tripoides', nombre: 'Tripoides' },
             { id: 'trasero', nombre: 'Tren trasero' },
             { id: 'otros', nombre: 'Otras piezas' },
           ],
@@ -3869,6 +3868,28 @@
       guardarCatalogoLocal();
     }
 
+    // Migración (una vez, 30-11-2026): la "Roraima" es la Toyota Land Cruiser Serie 200.
+    // El vehículo pasa a llamarse "Land Cruiser Serie 200" y los productos "... Land Cruiser Serie 200 (Roraima)"
+    // (así quien busca "Roraima" igual los encuentra). Además salen los tripoides y el terminal de la Autana.
+    if (!cfg.migradoLC200) {
+      const NUEVO = 'Land Cruiser Serie 200';
+      const esRoraima = (m) => /roraima/i.test(m || '');
+      (catalogo.vehiculos || []).forEach((v) => { if (v.marca === 'Toyota' && esRoraima(v.modelo)) v.modelo = NUEVO; });
+      const nombreLC200 = (n) => String(n || '')
+        .replace(/Land Cruiser S200 Roraima|Roraima (LC200|Serie 200|S200)|Roraima/gi, `${NUEVO} (Roraima)`)
+        .replace(/\(Roraima\)\s*\(Roraima\)/g, '(Roraima)');
+      (catalogo.productos || []).forEach((p) => {
+        (p.compatibles || []).forEach((c) => { if (c.marca === 'Toyota' && esRoraima(c.modelo)) c.modelo = NUEVO; });
+        if (/roraima/i.test(p.nombre || '')) p.nombre = nombreLC200(p.nombre);
+      });
+      const fuera = new Set(['moog-tripoide-4runner', 'moog-tripoide-meru', 'moog-autana-terminal-ext']);
+      catalogo.productos = (catalogo.productos || []).filter((p) => !fuera.has(p.id) && p.subcategoria !== 'tripoides');
+      const tren = (cfg.categorias || []).find((c) => c.id === 'tren');
+      if (tren) tren.subcategorias = (tren.subcategorias || []).filter((s) => s.id !== 'tripoides');
+      cfg.migradoLC200 = true;
+      guardarCatalogoLocal();
+    }
+
     // Normalizador permanente de variantes/duplicados de modelos:
     // - "Autana" -> "Land Cruiser S80" (veh-toyota-autana)
     // - "Merú / Prado" / "Prado / Meru" / "Land Cruiser S90" -> "Land Cruiser Serie 90" (veh-toyota-meru-prado)
@@ -3904,6 +3925,10 @@
       if (ml === 'montero limited') return { vehId: 'veh-mitsubishi-montero', marca: 'Mitsubishi', modelo: 'Montero', genToken: 'limited', genNombre: 'Montero Limited' };
       if (ml === 'montero dakar') return { vehId: 'veh-mitsubishi-montero', marca: 'Mitsubishi', modelo: 'Montero', genToken: 'dakar', genNombre: 'Montero Dakar' };
       if (ml === 'montero' || ml.includes('pajero')) return { vehId: 'veh-mitsubishi-montero', marca: 'Mitsubishi', modelo: md, genToken: '', genNombre };
+      // La "Roraima" es la Land Cruiser Serie 200 (LC200 / S200)
+      if (ml.includes('roraima') || ml.includes('lc200') || ml.includes('s200') || ((ml.includes('land cruiser') || ml.includes('landcruiser')) && /\b200\b/.test(ml))) {
+        return { vehId: 'veh-toyota-roraima-s200', marca: 'Toyota', modelo: 'Land Cruiser Serie 200', genToken: '', genNombre, forzarModelo: true };
+      }
       if (ml.includes('lc300') || ml.includes('s300') || ((ml.includes('land cruiser') || ml.includes('landcruiser')) && /\b300\b/.test(ml))) {
         return { vehId: 'veh-toyota-lc300', marca: 'Toyota', modelo: 'Land Cruiser 300', genToken: '', genNombre, forzarModelo: true };
       }

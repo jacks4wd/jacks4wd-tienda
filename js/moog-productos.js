@@ -4636,111 +4636,6 @@ window.MOOG_PRODUCTOS = [
         "codigoLista":  "MG0257"
     },
     {
-        "id":  "moog-tripoide-4runner",
-        "nombre":  "Tripoide MOOG 4Runner 2003-2024 / FJ Cruiser / Tacoma 2005-2023",
-        "categoria":  "tren",
-        "subcategoria":  "tripoides",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  150,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "4Runner",
-                                "genNombre":  "4ta Generacion",
-                                "anios":  [
-                                              2003,
-                                              2004,
-                                              2005,
-                                              2006,
-                                              2007,
-                                              2008,
-                                              2009
-                                          ]
-                            },
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "4Runner",
-                                "genNombre":  "5ta Generacion",
-                                "anios":  [
-                                              2010,
-                                              2011,
-                                              2012,
-                                              2013,
-                                              2014,
-                                              2015,
-                                              2016,
-                                              2017,
-                                              2018,
-                                              2019,
-                                              2020,
-                                              2021,
-                                              2022,
-                                              2023,
-                                              2024
-                                          ]
-                            },
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "FJ Cruiser",
-                                "anios":  [
-                                              2006,
-                                              2007,
-                                              2008,
-                                              2009,
-                                              2010,
-                                              2011,
-                                              2012,
-                                              2013,
-                                              2014,
-                                              2015,
-                                              2016
-                                          ]
-                            },
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "Tacoma",
-                                "genNombre":  "Tacoma 2005–2015",
-                                "anios":  [
-                                              2005,
-                                              2006,
-                                              2007,
-                                              2008,
-                                              2009,
-                                              2010,
-                                              2011,
-                                              2012,
-                                              2013,
-                                              2014,
-                                              2015
-                                          ]
-                            },
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "Tacoma",
-                                "genNombre":  "Tacoma 2016–2023",
-                                "anios":  [
-                                              2016,
-                                              2017,
-                                              2018,
-                                              2019,
-                                              2020,
-                                              2021,
-                                              2022,
-                                              2023
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "HMG14H002"
-    },
-    {
         "id":  "moog-tundra-meseta-sup",
         "nombre":  "Meseta superior MOOG Tundra 2007-2021 / Sequoia 2008-2021",
         "categoria":  "tren",
@@ -5633,66 +5528,6 @@ window.MOOG_PRODUCTOS = [
         "codigoLista":  "MG0304"
     },
     {
-        "id":  "moog-tripoide-meru",
-        "nombre":  "Tripoide MOOG Merú / Prado (Serie 90)",
-        "categoria":  "tren",
-        "subcategoria":  "tripoides",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  150,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "Land Cruiser Serie 90",
-                                "anios":  [
-
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "HMG14H004"
-    },
-    {
-        "id":  "moog-autana-terminal-ext",
-        "nombre":  "Terminal externo de dirección copiloto MOOG Autana 1993-2007 / Machito",
-        "categoria":  "tren",
-        "subcategoria":  "terminales-ext",
-        "marca":  "MOOG",
-        "altura":  "",
-        "precio":  55,
-        "foto":  "",
-        "fotosExtra":  [
-
-                       ],
-        "descripcion":  "",
-        "compatibles":  [
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "Land Cruiser S80",
-                                "anios":  [
-
-                                          ]
-                            },
-                            {
-                                "marca":  "Toyota",
-                                "modelo":  "Land Cruiser 70 series",
-                                "genNombre":  "S71 \"Machito\" ",
-                                "anios":  [
-
-                                          ]
-                            }
-                        ],
-        "opciones":  null,
-        "revision":  true,
-        "codigoLista":  "MG0310"
-    },
-    {
         "id":  "moog-fortuner-meseta-sup",
         "nombre":  "Meseta superior MOOG Fortuner / Hilux 2003-2025 / Tacoma 2005-2023",
         "categoria":  "tren",
@@ -6106,7 +5941,7 @@ window.MOOG_PRODUCTOS = [
     },
     {
         "id":  "moog-roraima-meseta-sup",
-        "nombre":  "Meseta superior piloto con muñón MOOG Roraima LC200 2007-2021",
+        "nombre":  "Meseta superior piloto con muñón MOOG Land Cruiser Serie 200 (Roraima) 2007-2021",
         "categoria":  "tren",
         "subcategoria":  "mesetas-sup",
         "marca":  "MOOG",
@@ -6120,7 +5955,7 @@ window.MOOG_PRODUCTOS = [
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
-                                "modelo":  "Roraima Serie 200",
+                                "modelo":  "Land Cruiser Serie 200",
                                 "anios":  [
                                               2007,
                                               2008,
@@ -6146,7 +5981,7 @@ window.MOOG_PRODUCTOS = [
     },
     {
         "id":  "moog-roraima-terminal-ext",
-        "nombre":  "Terminal externo de dirección MOOG Roraima LC200 2007-2021",
+        "nombre":  "Terminal externo de dirección MOOG Land Cruiser Serie 200 (Roraima) 2007-2021",
         "categoria":  "tren",
         "subcategoria":  "terminales-ext",
         "marca":  "MOOG",
@@ -6160,7 +5995,7 @@ window.MOOG_PRODUCTOS = [
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
-                                "modelo":  "Roraima Serie 200",
+                                "modelo":  "Land Cruiser Serie 200",
                                 "anios":  [
                                               2007,
                                               2008,
@@ -6196,7 +6031,7 @@ window.MOOG_PRODUCTOS = [
     },
     {
         "id":  "moog-roraima-munon-inf",
-        "nombre":  "Muñón de meseta inferior MOOG Roraima LC200 2007-2021",
+        "nombre":  "Muñón de meseta inferior MOOG Land Cruiser Serie 200 (Roraima) 2007-2021",
         "categoria":  "tren",
         "subcategoria":  "munones",
         "marca":  "MOOG",
@@ -6210,7 +6045,7 @@ window.MOOG_PRODUCTOS = [
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
-                                "modelo":  "Roraima Serie 200",
+                                "modelo":  "Land Cruiser Serie 200",
                                 "anios":  [
                                               2007,
                                               2008,
@@ -6236,7 +6071,7 @@ window.MOOG_PRODUCTOS = [
     },
     {
         "id":  "moog-roraima-rolinera",
-        "nombre":  "Rolinera del mozo con manzana MOOG Roraima LC200 2007-2021",
+        "nombre":  "Rolinera del mozo con manzana MOOG Land Cruiser Serie 200 (Roraima) 2007-2021",
         "categoria":  "tren",
         "subcategoria":  "rolineras",
         "marca":  "MOOG",
@@ -6250,7 +6085,7 @@ window.MOOG_PRODUCTOS = [
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
-                                "modelo":  "Roraima Serie 200",
+                                "modelo":  "Land Cruiser Serie 200",
                                 "anios":  [
                                               2007,
                                               2008,
@@ -6276,7 +6111,7 @@ window.MOOG_PRODUCTOS = [
     },
     {
         "id":  "moog-roraima-tras-hueso",
-        "nombre":  "Hueso de barra estabilizadora trasera MOOG Roraima LC200 2007-2021",
+        "nombre":  "Hueso de barra estabilizadora trasera MOOG Land Cruiser Serie 200 (Roraima) 2007-2021",
         "categoria":  "tren",
         "subcategoria":  "trasero",
         "marca":  "MOOG",
@@ -6290,7 +6125,7 @@ window.MOOG_PRODUCTOS = [
         "compatibles":  [
                             {
                                 "marca":  "Toyota",
-                                "modelo":  "Roraima Serie 200",
+                                "modelo":  "Land Cruiser Serie 200",
                                 "anios":  [
                                               2007,
                                               2008,
