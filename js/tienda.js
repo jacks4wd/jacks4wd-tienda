@@ -458,6 +458,28 @@
     const a = parseFloat(m[1].replace(',', '.')); const b = m[2] ? parseFloat(m[2].replace(',', '.')) : a;
     return [Math.min(a, b), Math.max(a, b)];
   }
+  // Línea corta que explica qué trae cada variante. Usa la descripción cargada en Administrar
+  // (opciones.descripciones[valor]) y, si no hay, la deduce del nombre de la variante.
+  function descripcionOpcion(p, v) {
+    const propia = p?.opciones?.descripciones?.[v];
+    if (propia) return String(propia);
+    const t = String(v || '');
+    const partes = [];
+    const pul = p?.categoria === 'suspension' ? pulgadasDe(t) : null;
+    if (pul) partes.push(pul[0] === pul[1] ? `Eleva ${pul[0]}"` : `Eleva ${pul[0]}"–${pul[1]}"`);
+    if (/m[oó]dulo/i.test(t)) partes.push('bolsas de aire con módulo de control y kit de inflado');
+    else if (/bolsas?\s+de\s+aire/i.test(t)) partes.push('incluye bolsas de aire traseras para carga variable');
+    else if (/est[aá]ndar/i.test(t)) partes.push('kit base, sin extras');
+    if (/\bsoft\b/i.test(t) && /\bmedium\b/i.test(t)) partes.push('peso original o accesorios livianos, andar cómodo');
+    else if (/\blight\b|\bsoft\b/i.test(t)) partes.push('vehículo sin accesorios pesados');
+    else if (/\bmedium\b/i.test(t)) partes.push('accesorios moderados (parachoques, rack)');
+    else if (/\bHD\b|heavy/i.test(t)) partes.push('carga pesada: parachoques de acero, winche, equipaje');
+    if (/hybrid|h[ií]brido|i-force/i.test(t)) partes.push('motor híbrido');
+    else if (/di[eé]sel/i.test(t)) partes.push('motor diésel');
+    if (!partes.length) return '';
+    const s = partes.join(' · ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
   // Rango de elevación de una lista de opciones: '2"' o '2"–5"' (vacío si ninguna dice pulgadas)
   function rangoElevacion(valores) {
     const rs = (valores || []).map(pulgadasDe).filter(Boolean);
@@ -1275,10 +1297,23 @@
     const vehActivo = leerVehActivo();
     const subNom = nombreSubcategoria(p);
     const esCompatVeh = vehActivo && Array.isArray(p.compatibles) && p.compatibles.length && productoCompatibleConVeh(p, vehActivo);
+    // Variantes como tarjetas seleccionables (radio): nombre, precio y una línea que explica la versión
     const opciones = p.opciones && p.opciones.valores && p.opciones.valores.length
-      ? `<div class="opciones"><label>${esc(p.opciones.nombre || 'Opción')}
-          <select id="sel-opcion">${p.opciones.valores.map((v) => `<option value="${esc(v)}">${esc(v)}${p.opciones.precios?.[v] ? ` — ${fmt(precioDe(p, v))}` : ''}</option>`).join('')}</select>
-        </label></div>`
+      ? `<fieldset class="opciones">
+          <legend>${esc(p.opciones.nombre || 'Opción')}</legend>
+          <div class="opciones-grid ${p.opciones.valores.some((v) => descripcionOpcion(p, v)) ? '' : 'compacta'}">
+          ${p.opciones.valores.map((v, i) => {
+            const desc = descripcionOpcion(p, v);
+            return `<label class="opcion-card">
+              <input type="radio" name="opcion" value="${esc(v)}" ${i === 0 ? 'checked' : ''}>
+              <span class="opcion-cuerpo">
+                <span class="opcion-fila"><span class="opcion-nombre">${esc(v)}</span>${p.opciones.precios?.[v] ? `<span class="opcion-precio">${fmt(precioDe(p, v))}</span>` : ''}</span>
+                ${desc ? `<span class="opcion-desc">${esc(desc)}</span>` : ''}
+              </span>
+            </label>`;
+          }).join('')}
+          </div>
+        </fieldset>`
       : '';
     const compat = (p.compatibles && p.compatibles.length)
       ? `<div class="tabla-compat-wrap">
@@ -1321,13 +1356,14 @@
           <button class="btn grande" id="btn-add">Añadir al pedido</button>
         </div>
       </div>`;
-    $('#btn-add').onclick = () => agregarAlCarrito(p.id, $('#sel-opcion')?.value);
-    const selOpc = $('#sel-opcion');
-    if (selOpc) selOpc.onchange = () => {
-      $('#detalle-precio').innerHTML = `${precioAntesHTML(p)}${fmt(precioDe(p, selOpc.value))} <small class="moneda">USD</small>`;
+    const opcionElegida = () => $('#vista input[name="opcion"]:checked')?.value;
+    $('#btn-add').onclick = () => agregarAlCarrito(p.id, opcionElegida());
+    $$('#vista input[name="opcion"]').forEach((r) => (r.onchange = () => {
+      const v = opcionElegida();
+      $('#detalle-precio').innerHTML = `${precioAntesHTML(p)}${fmt(precioDe(p, v))} <small class="moneda">USD</small>`;
       const tag = $('#spec-elevacion');
-      if (tag) tag.textContent = `Elevación: ${rangoElevacion([selOpc.value]) || p.altura}`;
-    };
+      if (tag) tag.textContent = `Elevación: ${rangoElevacion([v]) || p.altura}`;
+    }));
     // Galería: las miniaturas cambian la foto grande
     const listaFotos = fotosDe(p);
     $$('#vista .detalle-mini').forEach((b) => (b.onclick = () => {
@@ -1397,15 +1433,11 @@
   // '1' = minimizado, '0' = el cliente lo abrió a propósito, sin valor = según la pantalla
   const mesetasEstadoGuardado = () => { try { return sessionStorage.getItem(MESETAS_MIN_KEY); } catch { return null; } };
   const guardarMesetasMinimizado = (v) => { try { sessionStorage.setItem(MESETAS_MIN_KEY, v ? '1' : '0'); } catch { /* sin almacenamiento */ } };
-  // En celulares, pantallas angostas y el carrito la sugerencia empieza minimizada para no tapar
-  // la ficha ni el pedido; en escritorio ancho se abre sola.
-  const pantallaAngosta = () => typeof matchMedia === 'function' && matchMedia('(max-width: 1099px)').matches;
+  // La sugerencia flotante empieza siempre como una pestaña pequeña para no tapar la ficha;
+  // solo se abre sola si el cliente ya la abrió antes en esta visita.
   function mesetasMinimizado(modo) {
-    const guardado = mesetasEstadoGuardado();
     if (modo === 'carrito') return false; // en el carrito va dentro de la página, no flota
-    if (guardado === '1') return true;
-    if (guardado === '0') return false;
-    return pantallaAngosta();
+    return mesetasEstadoGuardado() !== '0';
   }
   function cerrarPopupMesetas() {
     const el = document.getElementById ? document.getElementById('mesetas-popup') : null;
@@ -1499,6 +1531,7 @@
       <button type="button" class="mesetas-pestana" id="mesetas-expandir" aria-expanded="false" aria-controls="mesetas-cuerpo">
         <span class="mesetas-icono">${SVG_ICONOS.wrench}</span>
         <span>Mesetas recomendadas</span>
+        <span class="mesetas-pestana-cant">${sugeridas.length}</span>
         <svg class="mesetas-pestana-flecha" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
       </button>
       <div class="mesetas-cuerpo" id="mesetas-cuerpo">
@@ -1510,10 +1543,9 @@
       </div>
       <div class="mesetas-encabezado">
         <span class="mesetas-icono">${SVG_ICONOS.wrench}</span>
-        <strong>Recomendación técnica Jacks4WD</strong>
+        <strong>Mesetas recomendadas</strong>
       </div>
-      <p class="mesetas-texto">Sugerimos combinar tu kit de suspensión${vehRef ? ` para <strong>${esc(vehRef)}</strong>` : ''} con <strong>Brazos de Control Superiores (Mesetas)</strong> para mantener una alineación exacta y proteger las rótulas.</p>
-      ${sugeridas.length > 1 ? `<p class="mesetas-texto mesetas-opciones-titulo">${sugeridas.length} opciones para tu vehículo:</p>` : ''}
+      <p class="mesetas-texto">Con el kit elevado${vehRef ? ` en tu <strong>${esc(vehRef)}</strong>` : ''}, las mesetas superiores corrigen la alineación y protegen las rótulas.</p>
       <div class="mesetas-lista">
       ${sugeridas.map((m, i) => {
         const [pMin, pMax] = rangoPrecios(m);
@@ -1521,7 +1553,7 @@
         // Separador antes de la primera meseta Camburg cuando hay mesetas de la marca del kit antes
         const esCamburg = /camburg/i.test(m.marca || '');
         const separador = esCamburg && i > 0 && !/camburg/i.test(sugeridas[i - 1].marca || '')
-          ? '<p class="mesetas-texto mesetas-opciones-titulo mesetas-otra">Otra opción (Camburg, para cualquier kit):</p>' : '';
+          ? '<p class="mesetas-texto mesetas-opciones-titulo mesetas-otra">Otra opción: Camburg</p>' : '';
         return `${separador}
         <div class="mesetas-prod">
           <a class="mesetas-prod-foto" href="#/producto/${esc(m.id)}" tabindex="-1" aria-hidden="true">${fotoHTML(m)}</a>
