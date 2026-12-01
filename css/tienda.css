@@ -1138,7 +1138,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   display: inline-flex;
   align-items: center;
   height: 28px;
-  width: 80px;
+  min-width: 44px;
   padding: 3px 6px;
   background: #ffffff;
   border: 1px solid var(--linea);
@@ -1146,8 +1146,9 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
 }
 .card-marca img {
   display: block;
-  width: 100%;
-  height: 100%;
+  height: 20px;
+  width: auto;
+  max-width: 96px;
   object-fit: contain;
 }
 .card-badge {

@@ -4008,6 +4008,15 @@
       guardarCatalogoLocal();
     }
 
+    // Migración (una vez, 30-11-2026): logos legibles en tamaño pequeño (tarjetas de producto).
+    // Old Man Emu: logo clásico recortado; Dobinsons: logo oficial horizontal (dobinsons.com).
+    if (!cfg.migradoLogosMarcas1) {
+      const nuevos = { 'Old Man Emu': 'img/marcas/ome.svg', 'Dobinsons': 'img/marcas/dobinsons.svg' };
+      (catalogo.marcas || []).forEach((m) => { if (nuevos[m.nombre]) m.logo = nuevos[m.nombre]; });
+      cfg.migradoLogosMarcas1 = true;
+      guardarCatalogoLocal();
+    }
+
     // Normalizador permanente de variantes/duplicados de modelos:
     // - "Autana" -> "Land Cruiser S80" (veh-toyota-autana)
     // - "Merú / Prado" / "Prado / Meru" / "Land Cruiser S90" -> "Land Cruiser Serie 90" (veh-toyota-meru-prado)
