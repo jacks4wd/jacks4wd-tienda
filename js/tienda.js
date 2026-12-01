@@ -1452,8 +1452,13 @@
     const ALIAS_MARCA = { ome: 'oldmanemu', arb: 'oldmanemu', dobinson: 'dobinsons' };
     const marcaNorm = (s) => { const n = String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return ALIAS_MARCA[n] || n; };
     const marcasKit = new Set(kits.map((k) => marcaNorm(k.marca)).filter(Boolean));
-    const mismaMarca = candidatas.filter((m) => marcasKit.has(marcaNorm(m.marca)));
-    return mismaMarca.length ? mismaMarca : candidatas;
+    // Camburg no fabrica kits de suspensión: sus mesetas son una segunda opción para cualquier kit
+    // del vehículo, sin importar la marca del kit. Van siempre al final.
+    const UNIVERSALES = new Set(['camburg']);
+    const universales = candidatas.filter((m) => UNIVERSALES.has(marcaNorm(m.marca)));
+    const propias = candidatas.filter((m) => !UNIVERSALES.has(marcaNorm(m.marca)));
+    const mismaMarca = propias.filter((m) => marcasKit.has(marcaNorm(m.marca)));
+    return [...(mismaMarca.length ? mismaMarca : propias), ...universales];
   }
 
   function evaluarPopupMesetas(ctx = {}) {
@@ -1510,10 +1515,14 @@
       <p class="mesetas-texto">Sugerimos combinar tu kit de suspensión${vehRef ? ` para <strong>${esc(vehRef)}</strong>` : ''} con <strong>Brazos de Control Superiores (Mesetas)</strong> para mantener una alineación exacta y proteger las rótulas.</p>
       ${sugeridas.length > 1 ? `<p class="mesetas-texto mesetas-opciones-titulo">${sugeridas.length} opciones para tu vehículo:</p>` : ''}
       <div class="mesetas-lista">
-      ${sugeridas.map((m) => {
+      ${sugeridas.map((m, i) => {
         const [pMin, pMax] = rangoPrecios(m);
         const precioTxt = pMin !== pMax ? `Desde ${fmt(pMin)} USD` : `${fmt(pMin)} USD`;
-        return `
+        // Separador antes de la primera meseta Camburg cuando hay mesetas de la marca del kit antes
+        const esCamburg = /camburg/i.test(m.marca || '');
+        const separador = esCamburg && i > 0 && !/camburg/i.test(sugeridas[i - 1].marca || '')
+          ? '<p class="mesetas-texto mesetas-opciones-titulo mesetas-otra">Otra opción (Camburg, para cualquier kit):</p>' : '';
+        return `${separador}
         <div class="mesetas-prod">
           <a class="mesetas-prod-foto" href="#/producto/${esc(m.id)}" tabindex="-1" aria-hidden="true">${fotoHTML(m)}</a>
           <div class="mesetas-prod-info">
@@ -3767,21 +3776,11 @@
         const idxPartes = cfg.categorias.findIndex((c) => c.id === 'partes');
         cfg.categorias.splice(idxPartes >= 0 ? idxPartes + 1 : cfg.categorias.length, 0, {
           id: 'tren', nombre: 'Tren delantero', shop: 'Front End', icono: '🔩',
-          texto: 'Mesetas, muñones, terminales, huesos y kits completos de tren delantero MOOG',
+          texto: 'Kits completos de tren delantero y mesetas MOOG',
           subcategorias: [
             { id: 'kits-tren', nombre: 'Kits de tren delantero' },
             { id: 'mesetas-sup', nombre: 'Mesetas superiores' },
             { id: 'mesetas-inf', nombre: 'Mesetas inferiores' },
-            { id: 'munones', nombre: 'Muñones (rótulas)' },
-            { id: 'terminales-ext', nombre: 'Terminales externos' },
-            { id: 'terminales-int', nombre: 'Terminales internos' },
-            { id: 'huesos', nombre: 'Huesos (barras link)' },
-            { id: 'gomas', nombre: 'Gomas de barra estabilizadora' },
-            { id: 'bujes', nombre: 'Bujes' },
-            { id: 'rolineras', nombre: 'Rolineras y mozos' },
-            { id: 'direccion', nombre: 'Dirección y track bar' },
-            { id: 'trasero', nombre: 'Tren trasero' },
-            { id: 'otros', nombre: 'Otras piezas' },
           ],
         });
       }
@@ -3953,6 +3952,20 @@
       const existentes = new Set((catalogo.productos || []).map((p) => p.id));
       nuevos.forEach((p) => { if (!existentes.has(p.id)) catalogo.productos.push(p); });
       cfg.migradoOMEFaltantes1 = true;
+      guardarCatalogoLocal();
+    }
+
+    // Migración (una vez, 30-11-2026): Tren delantero solo con kits completos y mesetas completas.
+    // Fuera las piezas sueltas (muñones, terminales, huesos, gomas, bujes, rolineras, dirección, tren trasero…).
+    if (!cfg.migradoTrenSoloKits1) {
+      const quedan = new Set(['kits-tren', 'mesetas-sup', 'mesetas-inf']);
+      catalogo.productos = (catalogo.productos || []).filter((p) => p.categoria !== 'tren' || quedan.has(p.subcategoria));
+      const tren = (cfg.categorias || []).find((c) => c.id === 'tren');
+      if (tren) {
+        tren.subcategorias = (tren.subcategorias || []).filter((s) => quedan.has(s.id));
+        tren.texto = 'Kits completos de tren delantero y mesetas MOOG';
+      }
+      cfg.migradoTrenSoloKits1 = true;
       guardarCatalogoLocal();
     }
 

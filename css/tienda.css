@@ -2034,6 +2034,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   overscroll-behavior: contain;
 }
 .mesetas-opciones-titulo { margin-bottom: 8px; font-weight: 600; }
+.mesetas-lista .mesetas-otra { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid var(--linea); }
 .mesetas-prod {
   display: flex;
   align-items: center;
