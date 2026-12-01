@@ -1148,7 +1148,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   display: block;
   height: 20px;
   width: auto;
-  max-width: 96px;
+  max-width: 108px;
   object-fit: contain;
 }
 .card-badge {
