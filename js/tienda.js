@@ -540,13 +540,20 @@
   function precioAntesHTML(p) {
     return enOferta(p) ? `<s class="precio-antes" aria-label="Antes ${fmt(p.precioAntes)} USD">${fmt(p.precioAntes)}</s> ` : '';
   }
+  // Esquina superior izquierda de la tarjeta: logo de la marca + etiqueta de elevación
+  function etiquetasTarjeta(p) {
+    const m = p.marca ? marcaPorNombre(p.marca) : null;
+    const logo = m && m.logo ? `<span class="card-marca"><img src="${esc(m.logo)}" alt="${esc(m.nombre)}" loading="lazy"></span>` : '';
+    const elev = p.altura ? `<span class="card-badge">Elevación ${esc(p.altura)}</span>` : '';
+    return logo || elev ? `<span class="card-etiquetas">${logo}${elev}</span>` : '';
+  }
   function tarjetaProducto(p) {
     const tieneOpciones = Boolean(p.opciones && Array.isArray(p.opciones.valores) && p.opciones.valores.length);
     const [pMin, pMax] = rangoPrecios(p);
     return `<article class="card">
       <div class="foto-wrap">
         <a class="foto" href="#/producto/${esc(p.id)}" aria-label="${esc(p.nombre)}">
-          ${p.altura ? `<span class="card-badge">Elevación ${esc(p.altura)}</span>` : ''}
+          ${etiquetasTarjeta(p)}
           ${stickerOferta(p)}
           ${fotoHTML(p)}
         </a>
