@@ -167,10 +167,10 @@ order: 2;
 justify-self: center;
 display: flex;
 align-items: center;
-padding: 8px 20px;
+padding: 6px 20px;
 }
 .brand:hover { text-decoration: none; opacity: .92; }
-.brand img { height: 50px; width: auto; }
+.brand img { height: 56px; width: auto; display: block; } 
 .top-acciones {
 order: 3;
 justify-self: end;
@@ -2466,7 +2466,7 @@ main { padding: 20px 16px 64px; }
 .home-claro .home-contenedor { padding: 38px 16px 56px; }
 .topbar { min-height: 60px; }
 .brand { padding: 6px 10px; }
-.brand img { height: 38px; }
+.brand img { height: 40px; }
 .nav { padding: 0 6px; gap: 2px; }
 .nav > a { padding: 8px 10px; font-size: var(--fs-xs); }
 .top-acciones { padding: 0 8px; }
