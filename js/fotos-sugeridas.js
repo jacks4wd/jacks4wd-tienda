@@ -962,4 +962,19 @@ const FOTOS_SUGERIDAS = [
     nota: 'Misma foto aprobada del kit Nitrocharger Grand Cherokee WK 2006-2010 (el Commander usa la misma suspensión).',
     fecha: '2026-11-30',
   },
+  // ---- Medios kits BP-51 (suspensión delantera independiente): 2 coilovers + 2 amortiguadores traseros ----
+  ...[
+    'ome-medio-bp51-kavak', 'ome-medio-bp51-revo', 'ome-medio-bp51-fortuner-dubai', 'ome-medio-bp51-fortuner-nacional',
+    'ome-medio-bp51-4runner-fj', 'ome-medio-bp51-roraima', 'ome-medio-bp51-lc300', 'ome-medio-bp51-tacoma',
+    'ome-medio-bp51-tundra', 'ome-medio-bp51-ranger-px3',
+  ].map((id) => ({
+    id,
+    foto: `img/productos/${id}.jpg`,
+    fuentes: [
+      'https://quadratec.com/products/old-man-emu-bp-51-front-3in-shock-set-kit-toyota-tacoma',
+      'https://store.arbusa.com/bp51-kit-fr-2-5-in-0-330-lb-rr-2-in-440-lb-2214k',
+    ],
+    nota: 'Foto oficial OME del "BP-51 Shock Set" (1207K): 2 coilovers delanteros + 2 amortiguadores traseros con depósito, sin espirales traseros, que es lo que trae el medio kit. Es la foto genérica del set (sale de la ficha de Tacoma): los coilovers de cada vehículo cambian un poco de forma, pero el conjunto es el mismo. Comparada con el kit completo 2214K de ARB USA, que además trae espirales y herrajes.',
+    fecha: '2026-12-02',
+  })),
 ];
