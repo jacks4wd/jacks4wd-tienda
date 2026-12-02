@@ -547,7 +547,17 @@
     const elev = p.altura ? `<span class="card-badge">Elevación ${esc(p.altura)}</span>` : '';
     return logo || elev ? `<span class="card-etiquetas">${logo}${elev}</span>` : '';
   }
+  // "Aplica para": modelos a los que sirve el producto, escritos a mano y claros (campo aplicaA).
+  // No se arma solo con los vehículos compatibles: sus nombres de generación confunden al cliente.
+  function aplicaParaTexto(p) {
+    return String(p.aplicaA || '').trim();
+  }
+  // Garantía por marca (dato del taller): Old Man Emu 3 años; Dobinsons, Bilstein y Eibach 2 años
+  const GARANTIA_MARCA = { 'old man emu': '3 años', dobinsons: '2 años', bilstein: '2 años', eibach: '2 años' };
+  function garantiaDe(p) { return GARANTIA_MARCA[String(p.marca || '').trim().toLowerCase()] || ''; }
+
   function tarjetaProducto(p) {
+    const aplica = aplicaParaTexto(p);
     const tieneOpciones = Boolean(p.opciones && Array.isArray(p.opciones.valores) && p.opciones.valores.length);
     const [pMin, pMax] = rangoPrecios(p);
     return `<article class="card">
@@ -563,6 +573,7 @@
       </div>
       <a class="cuerpo" href="#/producto/${esc(p.id)}">
         <span class="nombre">${esc(p.nombre)}</span>
+        ${aplica ? `<span class="aplica-para">Para ${esc(aplica)}</span>` : ''}
         <div class="card-pie">
           <span class="precio">${precioAntesHTML(p)}${pMin !== pMax ? '<small class="desde">Desde</small> ' : ''}${fmt(pMin)} <small class="moneda">USD</small></span>
           <span class="card-flecha" aria-hidden="true">${SVG_ICONOS.arrowRight}</span>
@@ -1297,6 +1308,22 @@
   }
 
   // ===================== DETALLE =====================
+  // Ficha técnica: lista p.specs ([{ k, v }]) + garantía de la marca si la ficha no la trae
+  function fichaTecnicaHTML(p) {
+    const filas = (Array.isArray(p.specs) ? p.specs : []).filter((s) => s && String(s.k || '').trim() && String(s.v || '').trim());
+    const garantia = garantiaDe(p);
+    if (garantia && (p.categoria === 'suspension' || p.categoria === 'partes') && !filas.some((s) => /garant/i.test(s.k))) {
+      filas.push({ k: 'Garantía', v: garantia });
+    }
+    if (!filas.length) return '';
+    return `<div class="ficha-tecnica">
+      <div class="tabla-compat-titulo">Especificaciones técnicas</div>
+      <dl class="ficha-tecnica-lista">
+        ${filas.map((s) => `<div class="ficha-tecnica-fila"><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`).join('')}
+      </dl>
+    </div>`;
+  }
+
   function vistaProducto(id) {
     const p = productoPorId(id);
     if (!p) { $('#vista').innerHTML = '<p class="vacio">Producto no encontrado.</p>'; return; }
@@ -1349,6 +1376,7 @@
         </div>
         <div>
           <h1>${esc(p.nombre)}</h1>
+          ${aplicaParaTexto(p) ? `<p class="aplica-para aplica-para-detalle">Para ${esc(aplicaParaTexto(p))}</p>` : ''}
           ${(p.marca || subNom || p.altura || esCompatVeh) ? `<div class="detalle-specs">
             ${p.marca ? `<span class="spec-tag">Marca: ${esc(p.marca)}</span>` : ''}
             ${subNom ? `<span class="spec-tag">Línea: ${esc(subNom)}</span>` : ''}
@@ -1358,7 +1386,8 @@
           <div class="precio" id="detalle-precio">${precioAntesHTML(p)}${fmt(precioDe(p, p.opciones?.valores?.[0]))} <small class="moneda">USD</small></div>
           ${enOferta(p) ? `<p class="ahorro-oferta">Ahorras ${fmt(p.precioAntes - p.precio)} USD comprando el kit completo</p>` : ''}
           ${opciones}
-          ${String(p.descripcion || '').trim() ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}
+          ${String(p.descripcion || '').trim() ? `<div class="desc">${String(p.descripcion).trim().split(/\n{2,}/).map((par) => `<p>${esc(par).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : ''}
+          ${fichaTecnicaHTML(p)}
           ${compat}
           <button class="btn grande" id="btn-add">Añadir al pedido</button>
         </div>
@@ -1826,6 +1855,98 @@
     return { subidas, pendientes: tareas.length - subidas };
   }
 
+  // ---- Sección "Cambios en revisión": lotes preparados fuera de la tienda (js/cambios-pendientes.js) ----
+  // Cada lote trae precios, nombres, "aplica para", descripciones, fichas técnicas, productos y
+  // vehículos nuevos. Nada se aplica hasta que el administrador lo revisa y pulsa "Aplicar".
+  // Lo ya aplicado queda en config.cambiosAplicados[idLote].
+  const LOTES_CAMBIOS = typeof CAMBIOS_PENDIENTES !== 'undefined' && Array.isArray(CAMBIOS_PENDIENTES) ? CAMBIOS_PENDIENTES : [];
+  const CAMPOS_CAMBIO = ['nombre', 'aplicaA', 'precio', 'altura', 'descripcion', 'specs'];
+  function lotesPendientes() {
+    const hechos = config().cambiosAplicados || {};
+    return LOTES_CAMBIOS.filter((l) => l && l.id && !hechos[l.id]);
+  }
+  function filasDeLote(l) {
+    const filas = [];
+    const texto = (v) => (Array.isArray(v) ? v.map((s) => `${s.k}: ${s.v}`).join(' · ') : String(v ?? ''));
+    (l.vehiculos || []).forEach((v) => {
+      if (!vehiculos().some((x) => x.marca === v.marca && x.modelo === v.modelo)) filas.push({ prod: `${v.marca} ${v.modelo}`, campo: 'Vehículo nuevo', antes: '—', despues: (v.generaciones || []).map((g) => g.nombre).join(', ') || 'Sí' });
+    });
+    (l.productos || []).forEach((c) => {
+      const p = productoPorId(c.id);
+      if (!p) { filas.push({ prod: c.id, campo: '⚠ Producto no encontrado', antes: '', despues: '' }); return; }
+      CAMPOS_CAMBIO.forEach((k) => {
+        if (c[k] === undefined) return;
+        if (texto(p[k]) === texto(c[k])) return;
+        filas.push({ prod: p.nombre, campo: k === 'aplicaA' ? 'Aplica para' : k === 'specs' ? 'Ficha técnica' : k.charAt(0).toUpperCase() + k.slice(1), antes: texto(p[k]) || '—', despues: texto(c[k]) });
+      });
+      Object.entries(c.precios || {}).forEach(([op, val]) => {
+        const actual = p.opciones?.precios?.[op];
+        if (actual === undefined) { filas.push({ prod: p.nombre, campo: `⚠ Opción "${op}" no existe`, antes: '', despues: fmt(val) }); return; }
+        if (Number(actual) !== Number(val)) filas.push({ prod: p.nombre, campo: `Precio · ${op}`, antes: fmt(actual), despues: fmt(val) });
+      });
+    });
+    (l.nuevos || []).forEach((n) => {
+      if (!productoPorId(n.id)) filas.push({ prod: n.nombre, campo: 'Producto nuevo', antes: '—', despues: `${fmt(n.precio)} USD${n.aplicaA ? ' · Para ' + n.aplicaA : ''}` });
+    });
+    return filas;
+  }
+  function aplicarLote(l) {
+    (l.vehiculos || []).forEach((v) => {
+      if (!vehiculos().some((x) => x.marca === v.marca && x.modelo === v.modelo)) catalogo.vehiculos.push(JSON.parse(JSON.stringify(v)));
+    });
+    (l.productos || []).forEach((c) => {
+      const p = productoPorId(c.id);
+      if (!p) return;
+      CAMPOS_CAMBIO.forEach((k) => { if (c[k] !== undefined) p[k] = JSON.parse(JSON.stringify(c[k])); });
+      const precios = Object.entries(c.precios || {});
+      if (precios.length && p.opciones && p.opciones.precios) {
+        precios.forEach(([op, val]) => { if (p.opciones.precios[op] !== undefined) p.opciones.precios[op] = Number(val); });
+        p.precio = Math.min(...Object.values(p.opciones.precios).map(Number).filter((n) => n > 0));
+      }
+    });
+    (l.nuevos || []).forEach((n) => { if (!productoPorId(n.id)) catalogo.productos.push(JSON.parse(JSON.stringify(n))); });
+    const c = config();
+    if (!c.cambiosAplicados || typeof c.cambiosAplicados !== 'object') c.cambiosAplicados = {};
+    c.cambiosAplicados[l.id] = new Date().toISOString().slice(0, 10);
+  }
+  function pintarCambiosPendientes() {
+    const sec = $('#sec-cambios');
+    if (!sec) return;
+    const lotes = lotesPendientes();
+    sec.hidden = !lotes.length;
+    if (!lotes.length) { sec.innerHTML = ''; return; }
+    sec.innerHTML = `
+      <div class="seccion-head"><h2>Cambios en revisión</h2></div>
+      <p class="hint" style="margin-top:-6px">Preparados fuera de la tienda. Los clientes no ven nada hasta que pulses <strong>Aplicar</strong>.</p>
+      ${lotes.map((l) => {
+        const filas = filasDeLote(l);
+        return `<div class="card cambios-lote">
+          <div class="cambios-lote-cab">
+            <div><strong>${esc(l.titulo || l.id)}</strong><span class="hint"> · ${filas.length} cambio(s)${l.fecha ? ' · ' + esc(l.fecha) : ''}</span>
+            ${l.nota ? `<p class="hint" style="margin:4px 0 0">${esc(l.nota)}</p>` : ''}</div>
+            <button type="button" class="btn small" data-aplicar-lote="${esc(l.id)}">Aplicar todo</button>
+          </div>
+          <details class="cambios-detalle"><summary>Ver el detalle</summary>
+            <div class="cambios-tabla-wrap"><table class="cambios-tabla">
+              <thead><tr><th>Producto</th><th>Qué cambia</th><th>Antes</th><th>Después</th></tr></thead>
+              <tbody>${filas.map((f) => `<tr><td>${esc(f.prod)}</td><td>${esc(f.campo)}</td><td>${esc(f.antes)}</td><td>${esc(f.despues)}</td></tr>`).join('')}</tbody>
+            </table></div>
+          </details>
+        </div>`;
+      }).join('')}`;
+    $$('#sec-cambios [data-aplicar-lote]').forEach((b) => (b.onclick = async () => {
+      const l = LOTES_CAMBIOS.find((x) => x.id === b.dataset.aplicarLote);
+      if (!l) return;
+      b.disabled = true; b.textContent = 'Aplicando…';
+      aplicarLote(l);
+      guardarCatalogoLocal();
+      refrescarAdmin();
+      const st = $('#admin-estado');
+      try { await guardarCatalogoNube(); if (st) st.textContent = `✅ Cambios aplicados y guardados: ${l.titulo || l.id}`; }
+      catch (err) { if (st) st.textContent = '❌ No se pudo guardar en la nube: ' + err.message; }
+    }));
+  }
+
   // ---- Sección "Fotos en revisión" del administrador ----
   function pintarRevisionFotos() {
     const sec = $('#sec-revision');
@@ -1978,6 +2099,7 @@
           </div>
           <div class="admin-rapido-grupo">
             <span class="admin-rapido-label">Ir a</span>
+            ${lotesPendientes().length ? `<a href="#" class="admin-rapido-link admin-rapido-revision" data-ir="sec-cambios">Cambios en revisión (${lotesPendientes().length})</a>` : ''}
             ${fotosEnRevision().length ? `<a href="#" class="admin-rapido-link admin-rapido-revision" data-ir="sec-revision">Fotos en revisión (${fotosEnRevision().length})</a>` : ''}
             ${todosLosProductos().some((p) => p.revision) ? `<a href="#" class="admin-rapido-link admin-rapido-revision" data-ir="sec-productos" data-filtro-prod="prod-revision">Productos en revisión (${todosLosProductos().filter((p) => p.revision).length})</a>` : ''}
             <a href="#" class="admin-rapido-link" data-ir="sec-productos">Productos</a>
@@ -1987,6 +2109,7 @@
           </div>
         </nav>
 
+        <section class="seccion" id="sec-cambios" ${lotesPendientes().length ? '' : 'hidden'}></section>
         <section class="seccion" id="sec-revision" ${fotosEnRevision().length ? '' : 'hidden'}></section>
 
         <section class="seccion">
@@ -2094,6 +2217,7 @@
           </div>
           <div class="grid" id="lista-productos"></div>
         </section>`;
+      pintarCambiosPendientes();
       pintarRevisionFotos();
       pintarListaFAQs();
       pintarListaCategorias();
@@ -2448,7 +2572,7 @@
         if (filtro.startsWith('cat:') && p.categoria !== filtro.slice(4)) return false;
         if (!qTxt) return true;
         const compTxt = (p.compatibles || []).map((c) => `${c.marca} ${c.modelo} ${c.genNombre || ''}`).join(' ');
-        return `${p.nombre} ${p.marca || ''} ${p.altura || ''} ${p.codigoLista || ''} ${compTxt}`.toLowerCase().includes(qTxt);
+        return `${p.nombre} ${p.aplicaA || ''} ${p.marca || ''} ${p.altura || ''} ${p.codigoLista || ''} ${compTxt}`.toLowerCase().includes(qTxt);
       });
       const enRevisionFiltrados = filtrados.filter((p) => p.revision);
 
@@ -3043,7 +3167,8 @@
       const p = productoPorId(arg);
       if (p) {
         const [pMin, pMax] = rangoPrecios(p);
-        titulo = `${p.nombre} · Jacks4WD`;
+        const aplicaSEO = aplicaParaTexto(p);
+        titulo = `${p.nombre}${aplicaSEO ? " para " + aplicaSEO : ""} · Jacks4WD`;
         desc = recortar(p.descripcion || `${p.nombre}${p.marca ? ' de ' + p.marca : ''}. Precio ${pMin !== pMax ? 'desde ' : ''}${fmt(pMin)} USD. Pide por WhatsApp e instala en el taller Jacks4WD.`, 158);
         datos = {
           '@context': 'https://schema.org',

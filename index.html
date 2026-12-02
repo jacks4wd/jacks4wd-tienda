@@ -28,7 +28,7 @@
 <!-- Catálogo y fotos viven en Supabase: abrir la conexión mientras carga la página ahorra la espera de la primera foto -->
 <link rel="preconnect" href="https://zdbajipgoultgcrxizyn.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zdbajipgoultgcrxizyn.supabase.co">
-<link rel="stylesheet" href="css/tienda.css?v=7baa965a9f">
+<link rel="stylesheet" href="css/tienda.css?v=1073891eab">
 <script>
 /* Precarga de la foto de portada recordada de la visita anterior: la imagen más grande del inicio
  * empieza a bajar junto con el HTML en vez de esperar al catálogo (mejora el LCP). */
@@ -146,9 +146,9 @@
  * los clientes no los descargan. */
 if (location.hash.indexOf('#/admin') === 0) {
   window.__datosAdminCargados = true;
-  document.write('<script src="js/fotos-sugeridas.js?v=42bc25d547"><\/script><script src="js/moog-productos.js?v=1020922fce"><\/script>');
+  document.write('<script src="js/cambios-pendientes.js?v=82eba5b137"><\/script><script src="js/fotos-sugeridas.js?v=42bc25d547"><\/script><script src="js/moog-productos.js?v=1020922fce"><\/script>');
 }
 </script>
-<script src="js/tienda.js?v=f9c6ca217e"></script>
+<script src="js/tienda.js?v=a880a3b686"></script>
 </body>
 </html>

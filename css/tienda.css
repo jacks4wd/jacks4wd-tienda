@@ -1107,7 +1107,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
 }
 #detalle-foto-principal { position: relative; }
 #detalle-foto-principal .sticker-oferta { top: 14px; right: 14px; font-size: var(--fs-xl); padding: 9px 14px; }
-.detalle .desc { white-space: pre-line; }
+.detalle .desc p { margin: 0 0 12px; }
 .aviso-revision {
   display: flex;
   align-items: center;
@@ -2771,3 +2771,52 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
 .revision-fuentes a { color: var(--primary); font-weight: 700; text-underline-offset: 3px; }
 .revision-acciones { display: flex; gap: 8px; margin-top: auto; }
 .revision-acciones .btn { flex: 1; }
+
+/* ===================== "PARA" (MODELOS QUE APLICAN) Y FICHA TÉCNICA ===================== */
+.card .aplica-para {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+.aplica-para-detalle {
+  margin: -4px 0 10px;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.ficha-tecnica { margin: 18px 0; }
+.ficha-tecnica-lista {
+  margin: 0;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-sm);
+  overflow: hidden;
+}
+.ficha-tecnica-fila {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--linea);
+  font-size: var(--fs-ui);
+}
+.ficha-tecnica-fila:nth-child(odd) { background: var(--bg); }
+.ficha-tecnica-fila:last-child { border-bottom: 0; }
+.ficha-tecnica-fila dt { font-weight: 700; color: var(--texto); }
+.ficha-tecnica-fila dd { margin: 0; color: var(--texto-suave); }
+@media (max-width: 520px) {
+  .ficha-tecnica-fila { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ===================== ADMIN · CAMBIOS EN REVISIÓN ===================== */
+.cambios-lote { padding: 16px; margin-bottom: 12px; }
+.cambios-lote-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.cambios-detalle { margin-top: 12px; }
+.cambios-detalle summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.cambios-tabla-wrap { max-height: 520px; overflow: auto; margin-top: 8px; border: 1px solid var(--linea); border-radius: var(--radio-sm); }
+.cambios-tabla { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cambios-tabla th, .cambios-tabla td { padding: 7px 10px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.cambios-tabla th { position: sticky; top: 0; background: var(--bg); }
+.cambios-tabla td:last-child { color: var(--texto); font-weight: 600; }
