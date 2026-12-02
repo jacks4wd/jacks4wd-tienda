@@ -26,7 +26,7 @@
 <!-- Catálogo y fotos viven en Supabase: abrir la conexión mientras carga la página ahorra la espera de la primera foto -->
 <link rel="preconnect" href="https://zdbajipgoultgcrxizyn.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zdbajipgoultgcrxizyn.supabase.co">
-<link rel="stylesheet" href="css/tienda.css?v=292c6e2dbb">
+<link rel="stylesheet" href="css/tienda.css?v=86a70a35ef">
 <script>
 /* Precarga de la foto de portada recordada de la visita anterior: la imagen más grande del inicio
  * empieza a bajar junto con el HTML en vez de esperar al catálogo (mejora el LCP). */
@@ -114,7 +114,7 @@
       <p id="footer-desc">Especialistas en vehículos 4x4 · Suspensiones, accesorios y merch.</p>
       <div class="footer-redes">
         <a id="link-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-        <a id="link-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 0 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 24 12a29 29 0 0 0-.46-5.58z"></path><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"></path></svg></a>
+        <a id="link-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube" class="ue-30"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 0 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 24 12a29 29 0 0 0-.46-5.58z"></path><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"></path></svg></a>
         <a id="link-whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
       </div>
     </div>
@@ -138,7 +138,7 @@
 </footer>
 
 <script src="js/nube-config.js?v=1336348909"></script>
-<script src="js/productos.js?v=f9a0c1dc20"></script>
+<script src="js/productos.js?v=5b153c7725"></script>
 <script>
 /* Fotos en revisión y datos MOOG (≈400 KB) solo los necesita el panel de administración:
  * los clientes no los descargan. */
@@ -147,6 +147,6 @@ if (location.hash.indexOf('#/admin') === 0) {
   document.write('<script src="js/cambios-pendientes.js?v=7302d19cbf"><\/script><script src="js/fotos-sugeridas.js?v=623a0fa729"><\/script><script src="js/moog-productos.js?v=1020922fce"><\/script>');
 }
 </script>
-<script src="js/tienda.js?v=a568fe8f82"></script>
+<script src="js/tienda.js?v=8a7c66685c"></script>
 </body>
 </html>
