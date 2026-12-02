@@ -547,10 +547,19 @@
     const elev = p.altura ? `<span class="card-badge">Elevación ${esc(p.altura)}</span>` : '';
     return logo || elev ? `<span class="card-etiquetas">${logo}${elev}</span>` : '';
   }
-  // "Aplica para": modelos a los que sirve el producto, escritos a mano y claros (campo aplicaA).
-  // No se arma solo con los vehículos compatibles: sus nombres de generación confunden al cliente.
+  // "Aplica para": se arma con los vehículos compatibles configurados en cada producto
+  // (modelo + generación, o modelo + años). aplicaA, si existe, lo reemplaza.
   function aplicaParaTexto(p) {
-    return String(p.aplicaA || '').trim();
+    if (String(p.aplicaA || '').trim()) return String(p.aplicaA).trim();
+    if (!Array.isArray(p.compatibles) || !p.compatibles.length) return '';
+    const partes = p.compatibles.map((c) => {
+      const modelo = String(c.modelo || '').trim();
+      const gen = String(c.genNombre || '').replace(/\s+/g, ' ').trim();
+      if (gen) return gen.toLowerCase().includes(modelo.toLowerCase()) ? gen : `${modelo} ${gen}`;
+      const anios = rangoAnios(c.anios);
+      return anios ? `${modelo} ${anios}` : modelo;
+    }).filter(Boolean);
+    return [...new Set(partes)].join(' · ');
   }
   // Garantía por marca (dato del taller): Old Man Emu 3 años; Dobinsons, Bilstein y Eibach 2 años
   const GARANTIA_MARCA = { 'old man emu': '3 años', dobinsons: '2 años', bilstein: '2 años', eibach: '2 años' };
