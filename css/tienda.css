@@ -2827,3 +2827,9 @@ overflow: hidden; overflow-wrap: anywhere;
 @media (pointer: coarse) {
 .btn, .mesetas-pestana { min-height: 44px; }
 }
+.detalle-infografia {
+display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px;
+font-weight: 600; font-size: var(--fs-sm); color: var(--primary); text-decoration: underline; text-underline-offset: 3px;
+}
+.detalle-infografia svg { width: 16px; height: 16px; flex: none; }
+.detalle-infografia:hover { color: var(--primary-dark); }

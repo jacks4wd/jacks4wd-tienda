@@ -420,6 +420,14 @@ function fotosDe(p) {
 const extra = Array.isArray(p?.fotosExtra) ? p.fotosExtra.filter(Boolean) : [];
 return [p?.foto, ...extra].filter(Boolean).filter((f, i, a) => a.indexOf(f) === i);
 }
+const INFOGRAFIA_PARABOLICA = 'img/infografias/dobinsons-ballesta-parabolica.jpg';
+const INFOGRAFIA_PARABOLICA_VIEJA = '8d41fbbfe299dd3263304b4d';
+function fotosDetalle(p) {
+const fotos = fotosDe(p).filter((f) => !String(f).includes(INFOGRAFIA_PARABOLICA_VIEJA));
+const texto = [p?.nombre, p?.specs && JSON.stringify(p.specs)].join(' ');
+if (/dobinsons/i.test(p?.marca || p?.nombre || '') && /parab[oó]lic/i.test(texto) && fotos.length) fotos.push(INFOGRAFIA_PARABOLICA);
+return fotos;
+}
 const FOTOS_SUG = typeof FOTOS_SUGERIDAS !== 'undefined' && Array.isArray(FOTOS_SUGERIDAS) ? FOTOS_SUGERIDAS : [];
 function estadosRevision() {
 const c = config();
@@ -1214,13 +1222,14 @@ $('#vista').innerHTML = `
       <div class="detalle seccion">
         <div class="detalle-galeria">
           <div class="foto" id="detalle-foto-principal">${stickerOferta(p)}${fotoHTML(p, true)}</div>
-          ${fotosDe(p).length > 1 ? `
+          ${fotosDetalle(p).length > 1 ? `
           <div class="detalle-miniaturas" role="group" aria-label="Fotos del producto">
-            ${fotosDe(p).map((src, i) => `
-              <button type="button" class="detalle-mini ${i === 0 ? 'on' : ''}" data-foto-idx="${i}" aria-label="Ver foto ${i + 1} de ${fotosDe(p).length}" aria-pressed="${i === 0}">
+            ${fotosDetalle(p).map((src, i) => `
+              <button type="button" class="detalle-mini ${i === 0 ? 'on' : ''}" data-foto-idx="${i}" aria-label="Ver foto ${i + 1} de ${fotosDetalle(p).length}" aria-pressed="${i === 0}">
                 <img src="${esc(src)}" alt="" loading="lazy">
               </button>`).join('')}
           </div>` : ''}
+          ${fotosDetalle(p).includes(INFOGRAFIA_PARABOLICA) ? `<a class="detalle-infografia" href="${INFOGRAFIA_PARABOLICA}" target="_blank" rel="noopener">Ver la infografía de las ballestas parabólicas en grande ${SVG_ICONOS.arrowRight}</a>` : ''}
         </div>
         <div>
           <h1>${esc(p.nombre)}</h1>
@@ -1248,7 +1257,7 @@ $('#detalle-precio').innerHTML = `${precioAntesHTML(p)}${fmt(precioDe(p, v))} <s
 const tag = $('#spec-elevacion');
 if (tag) tag.textContent = `Elevación: ${rangoElevacion([v]) || p.altura}`;
 }));
-const listaFotos = fotosDe(p);
+const listaFotos = fotosDetalle(p);
 $$('#vista .detalle-mini').forEach((b) => (b.onclick = () => {
 const i = Number(b.dataset.fotoIdx);
 const img = $('#detalle-foto-principal img');
