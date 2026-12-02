@@ -21,14 +21,12 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="img/icono.png">
 <link rel="apple-touch-icon" href="img/icono-app.png">
-<!-- Google Fonts: Barlow Condensed (display industrial 4x4) + Barlow (UI / cuerpo) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Archivo viene con la tienda (sin Google Fonts): angosta en títulos, normal en textos -->
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Catálogo y fotos viven en Supabase: abrir la conexión mientras carga la página ahorra la espera de la primera foto -->
 <link rel="preconnect" href="https://zdbajipgoultgcrxizyn.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://zdbajipgoultgcrxizyn.supabase.co">
-<link rel="stylesheet" href="css/tienda.css?v=1073891eab">
+<link rel="stylesheet" href="css/tienda.css?v=292c6e2dbb">
 <script>
 /* Precarga de la foto de portada recordada de la visita anterior: la imagen más grande del inicio
  * empieza a bajar junto con el HTML en vez de esperar al catálogo (mejora el LCP). */

@@ -1,9 +1,29 @@
 /* =====================================================================
    Jacks4WD · Tienda — Sistema de diseño industrial 4x4
-   Auditado con Impeccable: tipografía Barlow Condensed + Barlow,
+   Auditado con Impeccable: tipografía Archivo (angosta en títulos, normal en textos),
    contraste WCAG AA verificado, sombras neutras reales, sin kickers ni
    bordes laterales sobre cajas redondeadas.
    ===================================================================== */
+
+/* Archivo incluida en la tienda (misma letra que la app): una letra variable con todos los anchos y grosores */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 [hidden] { display: none !important; }
 
@@ -43,8 +63,9 @@
   --sombra-lg:      0 10px 26px rgba(15,15,16,.13), 0 2px 6px rgba(15,15,16,.06);
   --sombra-hover:   0 14px 32px rgba(15,15,16,.16), 0 3px 8px rgba(15,15,16,.08);
   --trans:          .18s cubic-bezier(.22, 1, .36, 1);
-  --font:           'Barlow', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-display:   'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font:           'Archivo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-display:   'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --ancho-display:  64%;  /* Archivo angosta: ocupa lo mismo que la antigua Barlow Condensed */
   /* Escala tipográfica (DESIGN.md → typography). Usar SIEMPRE estos pasos, nunca tamaños sueltos.
      Piso funcional: 12px (--fs-2xs). */
   --fs-2xs:      .75rem;   /* 12px · micro-etiquetas, insignias */
@@ -94,7 +115,7 @@ a:hover { text-decoration: underline; }
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   letter-spacing: .01em;
   line-height: 1.06;
   text-wrap: balance;
@@ -227,7 +248,7 @@ p { text-wrap: pretty; }
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 700;
   text-transform: uppercase;
@@ -352,7 +373,7 @@ p { text-wrap: pretty; }
 .catbar .menu-grupo.grupo-largo a,
 .catbar .menu-grupo.grupo-largo .menu-sub-grupo { break-inside: avoid; }
 .catbar .menu-grupo-titulo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -498,7 +519,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   align-items: center;
 }
 .hero h1 {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-display);
   line-height: .96;
   font-weight: 800;
@@ -529,7 +550,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   border: 2px solid var(--primary);
   padding: 13px 26px;
   border-radius: var(--radio-sm);
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: .04em;
@@ -554,7 +575,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   border: 2px solid rgba(255,255,255,.36);
   padding: 13px 26px;
   border-radius: var(--radio-sm);
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: .04em;
@@ -602,7 +623,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   justify-content: center;
 }
 .trust-titulo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 700;
   text-transform: uppercase;
@@ -665,7 +686,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-transform: uppercase;
@@ -752,7 +773,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
 .arb-veh-submit {
   height: 44px;
   padding: 0 24px;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-transform: uppercase;
@@ -776,7 +797,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   border: 1px solid #27272a;
   border-radius: var(--radio-sm);
   color: #e4e4e7;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 700;
   text-transform: uppercase;
@@ -938,7 +959,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   color: #e4e4e7;
 }
 .build-modelo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-title);
   font-weight: 800;
   text-transform: uppercase;
@@ -988,7 +1009,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
 }
 .build-gen-btn:first-child { border-top: 0; }
 .build-gen-nombre {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-transform: uppercase;
@@ -1094,7 +1115,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   z-index: 3;
   background: var(--oferta);
   color: #ffffff;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-sm);
   font-weight: 800;
   letter-spacing: .03em;
@@ -1177,7 +1198,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   padding: 10px 12px;
   background: var(--primary);
   color: #ffffff;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 700;
   text-transform: uppercase;
@@ -1342,7 +1363,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   justify-content: space-between;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--linea);
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-transform: uppercase;
@@ -1369,7 +1390,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
 }
 .arb-facet:last-child { padding-bottom: 0; border-bottom: 0; }
 .arb-facet-titulo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 800;
   text-transform: uppercase;
@@ -1479,7 +1500,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   flex-wrap: wrap;
 }
 .arb-conteo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-lg);
   font-weight: 800;
   text-transform: uppercase;
@@ -1749,7 +1770,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   margin: 18px 0;
 }
 .tabla-compat-titulo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 800;
   text-transform: uppercase;
@@ -2037,7 +2058,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   padding: 0;
   border: 0;
   background: none;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 800;
   text-transform: uppercase;
@@ -2089,7 +2110,7 @@ fieldset.pago-opciones { border: 0; padding: 0; min-width: 0; }
   align-items: center;
   gap: 8px;
   padding-right: 64px;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 800;
   text-transform: uppercase;
@@ -2344,7 +2365,7 @@ dialog#modal::backdrop { background: var(--velo-modal); }
 }
 .footer-brand strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   color: #ffffff;
   font-size: var(--fs-xl);
   font-weight: 800;
@@ -2358,7 +2379,7 @@ dialog#modal::backdrop { background: var(--velo-modal); }
   color: #a3a3ad;
 }
 .footer-col-titulo {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-ui);
   font-weight: 800;
   text-transform: uppercase;
@@ -2633,7 +2654,7 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
 }
 .admin-rapido-label {
   margin-right: 4px;
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 800;
   text-transform: uppercase;
@@ -2700,7 +2721,7 @@ body.menu-abierto .menu-btn .ico-cerrar { display: block; }
   animation: cg-palabra .6s cubic-bezier(.22, 1, .36, 1) .2s both;
 }
 .cargando-texto {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-stretch: var(--ancho-display);
   font-size: var(--fs-body);
   font-weight: 700;
   text-transform: uppercase;
