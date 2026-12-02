@@ -422,6 +422,34 @@ return [p?.foto, ...extra].filter(Boolean).filter((f, i, a) => a.indexOf(f) === 
 }
 const INFOGRAFIA_PARABOLICA = 'img/infografias/dobinsons-ballesta-parabolica.jpg';
 const INFOGRAFIA_PARABOLICA_VIEJA = '8d41fbbfe299dd3263304b4d';
+function abrirVisorFoto(src, nombre) {
+let v = document.getElementById('visor-foto');
+if (!v) {
+v = document.createElement('dialog');
+v.id = 'visor-foto';
+v.className = 'visor-foto';
+v.setAttribute('aria-label', 'Foto en grande');
+v.innerHTML = `<button type="button" class="visor-cerrar" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt="">`;
+v.addEventListener('click', (e) => {
+if (e.target === v || e.target.closest('.visor-cerrar')) { v.close(); document.body.classList.remove('visor-abierto'); return; }
+if (e.target.tagName === 'IMG') {
+const im = e.target; const r = im.getBoundingClientRect();
+const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+v.classList.toggle('ampliada');
+if (v.classList.contains('ampliada')) setTimeout(() => { v.scrollLeft = im.offsetWidth * fx - v.clientWidth / 2; v.scrollTop = im.offsetHeight * fy - v.clientHeight / 2; }, 0);
+}
+});
+v.addEventListener('close', () => document.body.classList.remove('visor-abierto'));
+v.addEventListener('cancel', () => document.body.classList.remove('visor-abierto'));
+document.body.appendChild(v);
+}
+const img = v.querySelector('img');
+img.src = src; img.alt = nombre ? `Foto de ${nombre}` : 'Foto del producto';
+v.classList.remove('ampliada');
+document.body.classList.add('visor-abierto');
+if (typeof v.showModal === 'function') v.showModal(); else v.setAttribute('open', '');
+v.querySelector('.visor-cerrar').focus();
+}
 function fotosDetalle(p) {
 const fotos = fotosDe(p).filter((f) => !String(f).includes(INFOGRAFIA_PARABOLICA_VIEJA));
 const texto = [p?.nombre, p?.specs && JSON.stringify(p.specs)].join(' ');
@@ -467,7 +495,7 @@ return enOferta(p) ? `<s class="precio-antes" aria-label="Antes ${fmt(p.precioAn
 function etiquetasTarjeta(p) {
 const m = p.marca ? marcaPorNombre(p.marca) : null;
 const logo = m && m.logo ? `<span class="card-marca"><img src="${esc(m.logo)}" alt="${esc(m.nombre)}" loading="lazy"></span>` : '';
-const elev = p.altura ? `<span class="card-badge">Elevación ${esc(p.altura)}</span>` : '';
+const elev = p.altura ? `<span class="card-badge" title="Elevación ${esc(p.altura)}"><svg class="card-badge-ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span class="card-badge-txt">Elevación </span>${esc(p.altura)}</span>` : '';
 return logo || elev ? `<span class="card-etiquetas">${logo}${elev}</span>` : '';
 }
 function aplicaParaTexto(p) {
@@ -1221,7 +1249,7 @@ $('#vista').innerHTML = `
       <nav class="breadcrumb"><a href="#/">Inicio</a><span>›</span><a href="${p.categoria === 'merch' ? '#/catalogo/merch' : urlCatalogoConVeh(p.categoria, vehActivo)}">${esc(cat?.nombre || p.categoria)}</a><span>›</span><strong>${esc(p.nombre)}</strong></nav>
       <div class="detalle seccion">
         <div class="detalle-galeria">
-          <div class="foto" id="detalle-foto-principal">${stickerOferta(p)}${fotoHTML(p, true)}</div>
+          <div class="foto" id="detalle-foto-principal">${stickerOferta(p)}${fotoHTML(p, true)}${fotosDetalle(p).length ? `<button type="button" class="foto-zoom" id="foto-zoom" aria-label="Ver la foto en grande" title="Ver en grande"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></button>` : ""}</div>
           ${fotosDetalle(p).length > 1 ? `
           <div class="detalle-miniaturas" role="group" aria-label="Fotos del producto">
             ${fotosDetalle(p).map((src, i) => `
@@ -1229,7 +1257,6 @@ $('#vista').innerHTML = `
                 <img src="${esc(src)}" alt="" loading="lazy">
               </button>`).join('')}
           </div>` : ''}
-          ${fotosDetalle(p).includes(INFOGRAFIA_PARABOLICA) ? `<a class="detalle-infografia" href="${INFOGRAFIA_PARABOLICA}" target="_blank" rel="noopener">Ver la infografía de las ballestas parabólicas en grande ${SVG_ICONOS.arrowRight}</a>` : ''}
         </div>
         <div>
           <h1>${esc(p.nombre)}</h1>
@@ -1268,6 +1295,9 @@ x.classList.toggle('on', on);
 x.setAttribute('aria-pressed', String(on));
 });
 }));
+const abrirZoom = () => { const img = $('#detalle-foto-principal img'); if (img?.src) abrirVisorFoto(img.src, p.nombre); };
+$('#foto-zoom')?.addEventListener('click', abrirZoom);
+$('#detalle-foto-principal img')?.addEventListener('click', abrirZoom);
 if (p.categoria === 'suspension' && !/con\s+mesetas/i.test(p.nombre || '')) {
 evaluarPopupMesetas({ modo: 'producto', prod: p, veh: vehActivo });
 }
